@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formee HR — Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&family=Raleway:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n0:#fff;--n50:#f8faff;--n100:#eef2fa;--n200:#e3e8f2;--n300:#d6ddeb;--n450:#b2bbcd;--n500:#8a93a8;--n600:#687188;--n900:#0f1729;
+  --brand:#4f6de6;--brand-l:#dce7fb;
+  --sh-card:0 1px 3px 0 #0f17290d,0 18px 44px -12px #0f172924;
+  --sh-soft:0 14px 34px -6px #0000001a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Geist',system-ui,sans-serif;color:var(--n900);background:#fff;min-width:1200px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit;border:0;background:none;outline:none}
+img{display:block}
+.m{font-weight:500}.mono{font-family:'Geist Mono',monospace;font-weight:500}
+.nw{white-space:nowrap}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.abs{position:absolute}
+.rel{position:relative}
+.ic{position:relative;display:inline-block;flex-shrink:0;overflow:hidden}
+.ic i,.ic b{position:absolute;display:block}
+.ic img{width:100%;height:100%}
+.muted{color:var(--n600)}
+
+/* shared bits */
+.wrap{width:1080px;margin:0 auto}
+section.pad{padding:112px 0}
+.label{display:inline-flex;align-items:center;gap:6px;background:var(--n100);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;align-self:flex-start}
+.h2{font-size:44px;line-height:52px;letter-spacing:-1.1px;font-weight:400}
+.h2 .g{color:var(--n500)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:500;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s,filter .15s}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:hover{filter:brightness(1.08);box-shadow:0 10px 24px -8px #4f6de680}
+.btn-o{background:#fff;border:1px solid var(--n200)}
+.btn-o:hover{background:var(--n50)}
+.btn:active{transform:translateY(1px)}
+.chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;white-space:nowrap}
+.ai-b{background:var(--brand-l);color:var(--brand);padding:2px 6px;font-size:10px;font-weight:500}
+.card-w{background:#fff;border:1px solid var(--n200)}
+.pill-s{background:var(--n50);border:1px solid var(--n200);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--n600)}
+.phone{position:absolute;background:#fff;border:6px solid #1a1a1a;border-radius:42px;padding:14px 16px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.phone .sb{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+.phone .sb .t{font-size:13px;font-weight:600}
+.phone .sb .isl{width:74px;height:22px;border-radius:999px;background:var(--n900)}
+.phone .sb .d{font-size:8px}
+.bento{border-radius:28px;overflow:hidden;position:relative;flex-shrink:0}
+.ttl{font-size:22px;line-height:28px;letter-spacing:-.33px;font-weight:500}
+.sub17{font-size:17px;line-height:26px;letter-spacing:-.085px;color:var(--n600)}
+.sub15{font-size:15px;line-height:23px;letter-spacing:-.045px;color:var(--n600)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--n900);color:#fff;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 32px -8px #0f172966}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:1270px;overflow:hidden;background:linear-gradient(to bottom,#eef2ff 0%,#f7f9ff 45%,#fff 70%)}
+.stage{position:relative;width:1440px;height:1270px;margin:0 auto}
+.hero .grid{position:absolute;left:0;top:0;width:1440px;height:1240px;opacity:.05;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hero .grid>div{position:absolute;inset:0 -2.26% -3.27% 0}
+.hero .grid img{width:100%;height:100%}
+.hero .fade{position:absolute;left:50%;top:0;width:calc(max(100vw,1440px) + 60px);height:1240px;transform:translateX(-50%);background:radial-gradient(720px 476.92px at 50% 648.62px,rgba(255,255,255,0) 55%,rgba(247,249,255,.95) 100%)}
+.nav{position:absolute;left:0;top:0;width:100%;padding:20px max(40px,calc(50% - 640px));display:flex;align-items:center;justify-content:space-between;z-index:5}
+.nav .links{display:flex;gap:32px;font-size:14px;font-weight:500}
+.nav .links a{display:flex;align-items:center;gap:4px;transition:color .15s}
+.nav .links a:hover{color:var(--brand)}
+/* Product mega menu */
+.nav{transition:background .2s}
+.nav.open{background:#fff}
+.nav .links a.on{color:var(--brand)}
+.chev{position:relative;width:14px;height:14px;display:inline-block}
+.chev>span{position:absolute;left:0;top:0;transition:opacity .15s}
+.chev .up{opacity:0}
+#prodTrigger.on .chev .up{opacity:1}
+#prodTrigger.on .chev .dn{opacity:0}
+.pm-scrim{position:absolute;left:0;top:78px;width:100%;height:100vh;background:#0f17290f;z-index:5;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.pmenu{position:absolute;left:max(40px,calc(50% - 540px));top:82px;z-index:6;background:#fff;border:1px solid var(--n200);border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 3px #0f17290d,0 24px 56px -12px #0f17291f;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1),visibility .2s}
+.pm-open .pm-scrim,.pm-open .pmenu{opacity:1;visibility:visible}
+.pm-open .pmenu{transform:none}
+.pm-body{display:flex;gap:24px;align-items:flex-start;padding:28px}
+.pm-grid{display:flex;gap:20px;align-items:flex-start}
+.pm-col{display:flex;flex-direction:column;gap:4px;width:244px}
+.pm-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;transition:background .15s}
+.pm-item:hover,.pm-item:focus-visible{background:var(--n50);outline:none}
+.pm-ic{display:flex;padding-top:1px;flex-shrink:0}
+.pm-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.pm-tx b{font-weight:500;font-size:15px;line-height:22px;white-space:nowrap}
+.pm-tx span{font-size:14px;line-height:20px;color:var(--n600)}
+.pm-ai{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:268px;padding:20px;border-radius:16px;flex-shrink:0;
+  background:linear-gradient(124.54deg,#f3f5ff 0%,#dce3ff 71.429%);transition:box-shadow .2s}
+.pm-ai:hover{box-shadow:inset 0 0 0 1px #4f6de633}
+.pm-chip{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;line-height:16px;font-weight:500;color:var(--brand)}
+.pm-ai>b{font-weight:500;font-size:17px;line-height:24px;letter-spacing:-.17px;white-space:nowrap}
+.pm-desc{width:228px;font-size:14px;line-height:21px;color:var(--n600)}
+.pm-ask{display:flex;flex-direction:column;gap:6px;width:100%;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 8px 20px -6px #0f172914}
+.pm-dot{width:18px;height:18px;border-radius:999px;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.brand{display:flex;align-items:center;gap:9px}
+.brand span{font-family:'General Sans',sans-serif;font-weight:600;font-size:16px}
+.hero-copy{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:2}
+.announce{display:flex;align-items:center;gap:8px;background:#ffffffcc;border:1px solid var(--n200);border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 1px 3px #0f17290d,0 6px 16px -12px #0f17290f;font-size:13px;line-height:18px;font-weight:500;transition:box-shadow .15s}
+.announce:hover{box-shadow:0 1px 3px #0f17290d,0 10px 24px -10px #0f172926}
+.announce .new{display:flex;align-items:center;gap:4px;background:var(--brand);color:#fff;border-radius:999px;padding:3px 8px;font-size:12px;line-height:16px}
+.hero h1{font-size:72px;line-height:78px;letter-spacing:-2.88px;font-weight:400;text-align:center;text-transform:capitalize;margin-top:28px;white-space:nowrap}
+.hero h1 .grad{background:linear-gradient(to right,#4f6de6,#8a63f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{width:660px;text-align:center;font-size:19px;line-height:30px;color:var(--n600);margin-top:24px}
+.hero .ctas{display:flex;gap:12px;margin-top:36px;margin-bottom:16px}
+.hero .ctas .btn{height:52px;padding:0 24px;font-size:16px;line-height:24px}
+.hero .ctas .btn-p{box-shadow:0 10px 24px -8px #4f6de659}
+.shot{position:absolute;left:158px;top:646px;background:#ffffff99;border:1px solid #ffffffe6;border-radius:20px;padding:10px;box-shadow:0 1px 3px #0f17290d,0 30px 80px -12px #0f172924;z-index:1}
+.win{background:#fff;border:1px solid var(--n200);border-radius:12px;overflow:hidden}
+.winbar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--n50);border-bottom:1px solid var(--n200)}
+.url{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--n200);border-radius:8px;padding:4px 10px;font-size:12px;line-height:16px;color:var(--n600)}
+.screen{position:relative;overflow:hidden}
+.screen img{position:absolute;left:0;width:100%;max-width:none}
+.float{position:absolute;background:#fff;border:1px solid var(--n200);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-card);z-index:3;animation:bob 6s ease-in-out infinite}
+.float:nth-of-type(2n){animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.logo-panel{position:absolute;left:0;bottom:0;width:100%;height:104px;background:#fff;border-bottom:1px solid var(--n200);border-radius:28px 28px 0 0;padding:0 max(40px,calc(50% - 540px));display:flex;align-items:center;z-index:4}
+.logos{display:flex;align-items:center;gap:34px}
+.mask-logo{background:var(--n600);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* ---------- HERO INTERACTIONS ---------- */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* light beams travelling along the 64px grid lines (Vercel / Linear style) */
+.beams{position:absolute;left:0;top:0;width:1440px;height:760px;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 30%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 60% 75% at 50% 30%,#000 30%,transparent 100%)}
+.beam{position:absolute;opacity:0}
+.beam.v{width:1px;height:140px;top:-140px;background:linear-gradient(to bottom,transparent,#4f6de6aa 70%,#8a63f0)}
+.beam.h{height:1px;width:160px;left:-160px;background:linear-gradient(to right,transparent,#4f6de6aa 70%,#8a63f0)}
+.beam.v{animation:beamV var(--t,9s) cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--dl,0s)}
+.beam.h{animation:beamH var(--t,11s) cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--dl,0s)}
+@keyframes beamV{0%{opacity:0;transform:translateY(0)}6%{opacity:1}30%{opacity:1;transform:translateY(900px)}30.1%,100%{opacity:0;transform:translateY(900px)}}
+@keyframes beamH{0%{opacity:0;transform:translateX(0)}6%{opacity:1}34%{opacity:1;transform:translateX(1600px)}34.1%,100%{opacity:0;transform:translateX(1600px)}}
+.beam.h.r{left:auto;right:-160px;background:linear-gradient(to left,transparent,#4f6de6aa 70%,#8a63f0);animation-name:beamHr}
+@keyframes beamHr{0%{opacity:0;transform:translateX(0)}6%{opacity:1}34%{opacity:1;transform:translateX(-1600px)}34.1%,100%{opacity:0;transform:translateX(-1600px)}}
+/* staggered blur-in */
+.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0) * 1ms)}
+.hero h1 .w{display:inline-block}
+@keyframes rise{from{opacity:0;filter:blur(10px);transform:translateY(22px)}}
+/* gradient shimmer */
+.hero h1 .grad{background:linear-gradient(100deg,#4f6de6 0%,#8a63f0 30%,#4f6de6 55%,#b08cff 75%,#4f6de6 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards,shimmer 6s linear infinite;animation-delay:calc(var(--d,0) * 1ms),0s}
+@keyframes shimmer{to{background-position:-220% 0}}
+/* rotating border on announcement */
+.announce{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--a),var(--n200) 0 62%,#4f6de6 76%,#8a63f0 86%,var(--n200) 100%) border-box;animation:spinb 5s linear infinite}
+.announce.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards,spinb 5s linear infinite}
+@keyframes spinb{to{--a:360deg}}
+/* 3D product shot */
+.stage{perspective:1600px}
+/* screen + cards share one layer, so they tilt and move as a single unit */
+.device{position:absolute;inset:0;z-index:2;pointer-events:none;transform-origin:720px 646px;transform:rotateX(14deg) scale(.94);will-change:transform}
+.device>*{pointer-events:auto}
+.shot{animation:up 1.1s .55s cubic-bezier(.2,.7,.2,1) backwards;
+  -webkit-mask-image:linear-gradient(to bottom,#000 240px,transparent 520px);mask-image:linear-gradient(to bottom,#000 240px,transparent 520px)}
+@keyframes up{from{opacity:0;translate:0 80px}}
+/* minimal cursor response: soft glow in the background, light sheen on the screen */
+.cglow{position:absolute;left:0;top:0;width:1440px;height:1240px;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(520px circle at var(--mx,720px) var(--my,400px),#4f6de612,transparent 70%)}
+.hero.hot .cglow{opacity:1}
+.shot::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(700px circle at var(--sx,50%) var(--sy,30%),#ffffff2e,transparent 55%)}
+.shot.hot::after{opacity:1}
+/* border beam: a light travelling around the frame */
+@property --b{syntax:'<angle>';inherits:false;initial-value:0deg}
+.shot::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--b),transparent 0 78%,#4f6de600 80%,#4f6de6 90%,#8a63f0 95%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:beamb 7s linear infinite}
+@keyframes beamb{to{--b:360deg}}
+.float{animation:bob 6s ease-in-out infinite,pop .8s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:-3s,calc(var(--d,0) * 1ms)}
+.float:nth-of-type(2n){animation-delay:0s,calc(var(--d,0) * 1ms)}
+@keyframes pop{from{opacity:0;scale:.85}}
+@media (prefers-reduced-motion:reduce){.rv,.shot,.shot::before,.float,.beam,.announce,.hero h1 .grad{animation:none!important}.device{transform:none}}
+
+/* ---------- FEATURES ---------- */
+.bento-row{display:flex;gap:24px}
+.feat-copy{position:absolute;left:40px;top:36px;display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.soft{background:#fff;box-shadow:var(--sh-soft)}
+.req{display:flex;align-items:center;gap:8px;background:var(--n100);border-radius:10px;padding:8px 10px;font-size:12px}
+.drow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--n200)}
+.drow:last-child{border-bottom:0}
+
+/* ---------- AI ---------- */
+.ui-card{position:absolute;left:32px;top:138px;width:280px;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;box-shadow:0 1px 3px #0f17290d,0 16px 40px -8px #0f172914}
+.ask{display:flex;align-items:center;justify-content:space-between;width:320px;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;transition:box-shadow .15s,transform .15s;text-align:left}
+.ask:hover{box-shadow:0 6px 16px -6px #0f172926;transform:translateX(2px)}
+.bubble-u{background:var(--n100);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14px;line-height:20px}
+.ai-dot{width:26px;height:26px;border-radius:999px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.msg-in{animation:msgin .35s ease both}
+@keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- MODULES ---------- */
+.explorer{display:flex;gap:32px;margin-top:40px;height:702px}
+.mlist{width:280px;display:flex;flex-direction:column;gap:22px;flex-shrink:0}
+.mitem{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;border:1px solid transparent;font-size:16px;line-height:24px;font-weight:500;color:var(--n600);text-align:left;transition:background .15s,color .15s,box-shadow .15s}
+.mitem:hover{background:#ffffffb3;color:var(--n900)}
+.mitem .n{padding:1px 7px;border-radius:999px;font-size:12px;color:var(--n500)}
+.mitem.on{background:#fff;border-color:var(--n200);box-shadow:0 6px 16px -4px #0f17290f;color:var(--n900)}
+.mitem.on .n{background:var(--brand-l);color:var(--brand)}
+.mitem .ic{opacity:.8}.mitem.on .ic{opacity:1}
+.panel{position:relative;width:768px;height:702px;background:#fff;border:1px solid var(--n200);border-radius:28px;overflow:hidden}
+.panel .inner{position:absolute;left:39px;top:39px;display:flex;flex-direction:column;gap:32px}
+.panel .content{width:672px;display:flex;flex-direction:column;gap:28px}
+.panel .content.fade-in{animation:msgin .3s ease both}
+.tools{display:flex;flex-wrap:wrap;gap:20px}
+.tool{width:210px;display:flex;gap:10px}
+.tool .tt{font-size:15px;line-height:22px;font-weight:500;display:flex;align-items:center;gap:6px}
+.tool .td{font-size:13px;line-height:19px;color:var(--n600)}
+.preview{width:760px;background:#fff;border:1px solid var(--n200);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #0f17290d,0 24px 56px -12px #0f17291a}
+.preview .winbar .url{font-size:11px;line-height:normal}
+
+/* ---------- ORGS ---------- */
+.check-dot{width:22px;height:22px;border-radius:999px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.orgrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--n200);border-radius:14px;padding:14px 16px;transition:border-color .2s,box-shadow .2s;cursor:pointer;width:100%;text-align:left}
+.orgrow.on{border:1.5px solid var(--brand);box-shadow:0 8px 20px -6px #4f6ee526;padding:13.5px 15.5px}
+.slug{background:var(--brand-l);color:var(--brand);border-radius:6px;padding:4px 8px;font-size:11px}
+.tag{border-radius:999px;padding:4px 8px;font-size:10px;font-weight:500;white-space:nowrap}
+.t-or{background:#fff4e5;color:#b54708}.t-gr{background:#e8f7ee;color:#16a34a}.t-rd{background:#feeaea;color:#c4271b}
+.co-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--n200)}
+.co-row:last-child{border-bottom:0}
+.av{width:32px;height:32px;border-radius:8px;background:var(--n100);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.rt{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid var(--n200);font-size:13px}
+.rt:last-child{border-bottom:0}
+
+/* ---------- SECURITY ---------- */
+.sec-grid{display:grid;grid-template-columns:300px 300px}
+.sec{display:flex;gap:14px;height:100px;padding:24px 22px;border-color:var(--n200);border-style:solid;border-width:0}
+.sec .box{width:34px;height:34px;border-radius:10px;background:var(--n100);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec .t{font-size:17px;line-height:24px;letter-spacing:-.085px;font-weight:500;white-space:nowrap}
+.sec .d{font-size:14px;line-height:21px;letter-spacing:-.028px;color:var(--n600);width:210px}
+
+/* ---------- GET STARTED ---------- */
+.step{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--n200)}
+.inp{display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:999px;background:var(--n100);padding:0 18px;font-size:14px;transition:box-shadow .15s,background .15s}
+.inp:focus-within{background:#fff;box-shadow:0 0 0 1.5px var(--brand)}
+.inp input{flex:1;min-width:0}
+.fl{font-size:13px;font-weight:500}
+.sz{border-radius:999px;padding:10px 14px;font-size:13px;background:var(--n100);color:var(--n600);transition:.15s}
+.sz:hover{background:var(--n200)}
+.sz.on{background:var(--n900);color:#fff;font-weight:500}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--n100);border:1px solid transparent;text-align:left;width:100%;transition:.15s}
+.opt.on{background:#fff;border-color:var(--n900)}
+
+/* ---------- PRICING ---------- */
+.pcheck{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;white-space:nowrap}
+.pcheck .d{width:20px;height:20px;border-radius:999px;background:#e8f7ee;display:flex;align-items:center;justify-content:center}
+
+/* ---------- FAQ ---------- */
+.q{border-bottom:1px solid var(--n200);padding:24px 0}
+.q:first-child{border-top:1px solid var(--n200)}
+.q button{display:flex;align-items:center;gap:24px;width:100%;text-align:left;font-size:17px;line-height:24px;font-weight:500}
+.q .tg{width:32px;height:32px;border-radius:999px;border:1px solid var(--n200);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,border-color .2s}
+.q.open .tg{background:var(--brand);border-color:var(--brand)}
+.q .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,margin .3s ease}
+.q.open .ans{grid-template-rows:1fr;margin-top:12px}
+.q .ans>div{overflow:hidden}
+.q .ans p{width:560px;font-size:15px;line-height:23px;color:var(--n600)}
+.q .tg .plus,.q.open .tg .minus{display:inline-block}
+.q .tg .minus,.q.open .tg .plus{display:none}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;height:742px;overflow:hidden;background:linear-gradient(to bottom,#fff,#eef2ff);padding-top:120px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.cta-card{background:#fff;border:1px solid var(--n200);border-radius:20px;box-shadow:0 2px 6px #0f17330d,0 24px 56px -12px #0f173324;padding:16px 18px;width:320px;display:flex;flex-direction:column}
+.stat{flex:1;background:var(--n50);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--n200)}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--n200)}
+
+/* ---------- FOOTER ---------- */
+.footer{position:relative;background:#090a0e;overflow:hidden;color:#fff}
+.fcol{display:flex;flex-direction:column;gap:14px}
+.fcol .h{font-family:'Geist Mono',monospace;font-weight:500;font-size:11px;letter-spacing:.88px;color:var(--n450);margin-bottom:2px}
+.fcol a{font-size:15px;color:#ffffffd9;transition:color .15s}
+.fcol a:hover{color:#fff}
+.soc{width:34px;height:34px;border-radius:999px;border:1px solid #ffffff29;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.soc:hover{background:#ffffff14}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="stage">
+    <div class="grid"><div><img src="assets/30a6726dd013fc30.svg" alt=""></div></div>
+    <div class="cglow"></div>
+    <div class="beams" aria-hidden="true">
+      <i class="beam v" style="left:320px;--t:9s;--dl:.8s"></i>
+      <i class="beam v" style="left:1152px;--t:10s;--dl:3.6s"></i>
+      <i class="beam v" style="left:576px;--t:12s;--dl:6.5s"></i>
+      <i class="beam v" style="left:896px;--t:11s;--dl:9s"></i>
+      <i class="beam h" style="top:192px;--t:13s;--dl:2.2s"></i>
+      <i class="beam h r" style="top:448px;--t:14s;--dl:8s"></i>
+    </div>
+    <div class="fade"></div>
+    <div class="abs" style="left:170px;top:-220px;width:1100px;height:460px"><div class="abs" style="inset:-34.78% -14.55%"><img src="assets/0b41cea4f9ef0c7f.svg" alt="" style="width:100%;height:100%"></div></div>
+
+
+
+    <div class="hero-copy">
+      <a href="#ai" class="announce rv" style="--d:0">
+        <span class="new"><span data-ic="43e0990f8fc658eb.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span>New</span>
+        <span>Formee AI is now built into every module</span>
+        <span data-ic="88c7c44e3e42e677.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span>
+      </a>
+      <h1><span class="w rv" style="--d:120">A</span> <span class="w rv" style="--d:190">new</span> <span class="w rv" style="--d:260">standard</span><br><span class="w rv" style="--d:340">for</span> <span class="w grad" style="--d:420">running HR.</span></h1>
+      <p class="lede rv" style="--d:560">Hiring, staff records, approvals and attendance in one secure portal &nbsp;with Formee AI built in, and its own address for every organization.</p>
+      <div class="ctas rv" style="--d:680">
+        <a href="#get-started" class="btn btn-p">Start free trial <span data-ic="172583c2037c6497.svg" data-s="16" data-g="25% 20.84% 25% 20.83%" data-b="-12.5% -10.71%"></span></a>
+        <a href="#faq-contact" class="btn btn-o">Book a demo</a>
+      </div>
+    </div>
+
+    <div class="abs" style="left:220px;top:686px;width:1000px;height:360px"><div class="abs" style="inset:-33.33% -12%"><img src="assets/7f8d3e917052fe5e.svg" alt="" style="width:100%;height:100%"></div></div>
+
+    <div class="device">
+    <div class="shot">
+      <div class="win">
+        <div class="winbar">
+          <img src="assets/f0172a456b18d4e4.svg" alt="" style="width:42px;height:10px">
+          <div class="url"><span data-ic="3de8c1b8f0dbe71f.svg" data-s="11" data-g="12.5% 16.67% 12.5% 16.66%" data-b="-12.12% -13.64%"></span>hr.formee.com/your-organisation</div>
+        </div>
+        <div class="screen" style="width:1100px;height:586px"><img src="assets/0428ca2131443d86.png" alt="Formee HR dashboard" style="height:104.69%;top:-4.69%"></div>
+      </div>
+    </div>
+
+    <div class="float col" data-depth="28" style="--d:1150;left:92px;top:796px;width:290px;gap:10px">
+      <div class="row" style="gap:6px">
+        <span class="row" style="width:22px;height:22px;border-radius:999px;background:var(--brand);justify-content:center"><span data-ic="43e0990f8fc658eb.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span></span>
+        <span class="m" style="font-size:13px;line-height:18px;color:var(--brand)">Formee AI</span>
+      </div>
+      <p style="font-size:14px;line-height:21px;width:258px">Sophia meets 5 of 6 requirements for Lecturer – Early Childhood.</p>
+      <div class="row" style="gap:6px"><span class="pill-s" style="line-height:16px">Resume</span><span class="pill-s" style="line-height:16px">Screening answers</span></div>
+    </div>
+
+    <div class="float" data-depth="18" style="--d:1300;left:1072px;top:736px;width:272px">
+      <div class="row" style="gap:12px">
+        <img src="assets/5f47a11f8c3388c2.png" alt="" width="36" height="36">
+        <div class="col" style="flex:1;white-space:nowrap"><span class="m" style="font-size:14px;line-height:20px">Leave approved</span><span class="muted" style="font-size:12px;line-height:18px">Priya R. · 22–24 Dec</span></div>
+        <span class="row" style="width:24px;height:24px;border-radius:999px;background:#e8f7ee;justify-content:center"><span data-ic="4c74b38c2a885b48.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>
+      </div>
+    </div>
+
+    <div class="float col" data-depth="36" style="--d:1450;left:1054px;top:946px;width:236px;gap:10px">
+      <div class="row" style="gap:10px">
+        <img src="assets/9c5171f0ae4e081c.png" alt="" width="36" height="36">
+        <div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:18px">Lecturer applicant</span></div>
+      </div>
+      <span class="chip" style="gap:4px;background:var(--brand-l);padding:3px 8px;align-self:flex-start"><span data-ic="d2f74fad1f5645a1.svg" data-s="10" data-g="12.5% 18.75% 25% 18.75%" data-b="-16%"></span><span class="m" style="font-size:12px;line-height:16px;color:var(--brand)">92% match</span></span>
+    </div>
+
+    </div><!-- /device -->
+    <div class="abs" style="left:0;top:886px;width:1440px;height:280px;background:linear-gradient(to bottom,#ffffff00,#fff);z-index:1;pointer-events:none"></div>
+
+  </div>
+    <nav class="nav">
+      <div class="row" style="gap:44px">
+        <a href="#top" class="brand"><img src="assets/7f427e3484b7298b.svg" alt="" style="width:32.941px;height:32px"><span>Formee HR</span></a>
+        <div class="links">
+          <a href="#product" id="prodTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="prodMenu">Product <span class="chev"><span class="dn" data-ic="4fb272fce0fb0542.svg" data-s="14" data-g="37.5% 25% 37.5% 25%" data-b="-28.57% -14.29%"></span><span class="up" data-ic="8752eacdd69e9093.svg" data-s="14" data-g="37.5% 25% 37.5% 25%" data-b="-28.57% -14.29%"></span></span></a>
+          <a href="#ai">Formee AI</a>
+          <a href="#organisations">Organisations</a>
+          <a href="#security">Security</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="row" style="gap:24px">
+        <a href="#" data-toast="Sign in isn’t part of this prototype." class="m" style="font-size:15px">Sign in</a>
+        <a href="#get-started" class="btn btn-p" style="height:38px;padding:0 18px;font-size:15px;letter-spacing:-.15px">Start free trial</a>
+      </div>
+    </nav>
+
+    <!-- Product mega menu (Figma 5233:10855) -->
+    <div class="pm-scrim" id="prodScrim"></div>
+    <div class="pmenu" id="prodMenu" role="menu" aria-label="Product">
+      <div class="pm-body">
+        <div class="pm-grid">
+          <div class="pm-col">
+            <a href="#modules" class="pm-item" data-m="0" role="menuitem"><span class="pm-ic"><span data-ic="5cf75a2e277db6b2.svg" data-s="20" data-g="12.5% 12.5% 16.67% 12.5%" data-b="-5.29% -5%"></span></span><span class="pm-tx"><b>Recruitment</b><span>Job posts, careers sites and offers</span></span></a>
+            <a href="#modules" class="pm-item" data-m="1" role="menuitem"><span class="pm-ic"><span data-ic="c89a2ba54736a1a3.svg" data-s="20" data-g="16.67% 8.33% 12.5% 8.33%" data-b="-5.29% -4.5%"></span></span><span class="pm-tx"><b>Staff records</b><span>Profiles from incoming to past</span></span></a>
+            <a href="#modules" class="pm-item" data-m="2" role="menuitem"><span class="pm-ic"><span data-ic="fb6492bb0bd4d953.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Organisation</b><span>Companies, teams and org chart</span></span></a>
+          </div>
+          <div class="pm-col">
+            <a href="#modules" class="pm-item" data-m="3" role="menuitem"><span class="pm-ic"><span data-ic="fb62268747427504.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Approvals</b><span>Leave, overtime, trips and payments</span></span></a>
+            <a href="#modules" class="pm-item" data-m="4" role="menuitem"><span class="pm-ic"><span data-ic="d9de1104c9454d85.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Time and attendance</b><span>Shifts, clock-ins and corrections</span></span></a>
+            <a href="#modules" class="pm-item" data-m="8" role="menuitem"><span class="pm-ic"><span data-ic="04b4b2f42a764b74.svg" data-s="20" data-g="20.83% 20.83% 16.67% 20.83%" data-b="-6% -6.43%"></span></span><span class="pm-tx"><b>Staff ratio</b><span>TEQSA ratios by campus</span></span></a>
+          </div>
+          <div class="pm-col">
+            <a href="#modules" class="pm-item" data-m="5" role="menuitem"><span class="pm-ic"><span data-ic="fca9256b3b053b48.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Events</b><span>Staff events with sessions</span></span></a>
+            <a href="#modules" class="pm-item" data-m="6" role="menuitem"><span class="pm-ic"><span data-ic="b719f26d57982aba.svg" data-s="20" data-g="20.83% 12.5%" data-b="-6.43% -5%"></span></span><span class="pm-tx"><b>Emails</b><span>Templates, sent now or scheduled</span></span></a>
+            <a href="#modules" class="pm-item" data-m="7" role="menuitem"><span class="pm-ic"><span data-ic="7830bf2f015b491a.svg" data-s="20" data-g="12.5% 20.83% 12.5% 29.17%" data-b="-5% -7.5%"></span></span><span class="pm-tx"><b>Documents</b><span>Numbered HR documents as PDF</span></span></a>
+          </div>
+        </div>
+        <a href="#ai" class="pm-ai" role="menuitem">
+          <span class="pm-chip"><span data-ic="bab2cf7a33d3b03a.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-13.33%"></span>Formee AI</span>
+          <b>AI built into every module</b>
+          <span class="pm-desc">Drafts job ads, explains every match, summarises requests and answers questions about your people.</span>
+          <span class="pm-ask">
+            <span class="row" style="gap:6px"><span class="pm-dot"><span data-ic="2e1dbc214b091de8.svg" data-s="10" data-g="12.5% 18.75% 25% 18.75%" data-b="-16%"></span></span><span class="m" style="font-size:12px;line-height:16px;color:var(--brand)">Ask Formee AI</span></span>
+            <span style="font-size:14px;line-height:20px;color:var(--n900)">Sophia meets 5 of 6 requirements.</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="logo-panel">
+      <div class="row" style="flex:1;justify-content:space-between">
+        <p class="m" style="font-size:14px;line-height:21px;white-space:nowrap">Trusted by people teams at<br>growing companies and campuses</p>
+        <div class="logos">
+          <!-- Formee Express -->
+          <div class="rel" style="width:148.481px;height:30px;color:var(--n600)">
+            <img class="abs" src="assets/cad739b57ecf27d2.svg" alt="" style="inset:0.95% 76.9% 1.26% 0;width:23.1%;height:97.8%">
+            <p class="abs nw" style="left:27.11%;top:16.46%;font-family:'Raleway';font-weight:700;font-size:11.363px;letter-spacing:.9091px;line-height:normal">Formee <span style="font-weight:400">Express</span></p>
+            <p class="abs nw" style="left:27.11%;top:64.81%;font-family:'Raleway';font-weight:500;font-size:5.822px;letter-spacing:.4658px;line-height:normal">THE EDUCATION CONNECTION</p>
+          </div>
+          <!-- Southern Cross Education Institute -->
+          <div class="mask-logo" style="width:159.844px;height:30px;-webkit-mask-image:url(assets/70a1761b223fe71c.png);mask-image:url(assets/70a1761b223fe71c.png);-webkit-mask-size:159.844px 30px;mask-size:159.844px 30px"></div>
+          <!-- SCHE Higher Education -->
+          <div class="rel" style="width:148.581px;height:28.781px">
+            <div class="abs" style="left:0;top:0;width:25.1px;height:28.781px;background:var(--n600)">
+              <div class="abs" style="inset:0;background:#fff;-webkit-mask:url(assets/34ae1f52d5332aa5.svg) no-repeat 3.152px 4.017px/18.6px 20.985px;mask:url(assets/34ae1f52d5332aa5.svg) no-repeat 3.152px 4.017px/18.6px 20.985px"></div>
+            </div>
+            <div class="abs mask-logo" style="left:32.85px;top:3.97px;width:119.115px;height:23.231px;-webkit-mask-image:url(assets/e5a1720fb4b399a0.png);mask-image:url(assets/e5a1720fb4b399a0.png);-webkit-mask-position:2.256px .827px;mask-position:2.256px .827px;-webkit-mask-size:114.899px 21.226px;mask-size:114.899px 21.226px"></div>
+          </div>
+          <!-- Formee Education -->
+          <div class="row" style="gap:9.351px;width:155.844px;height:29.811px">
+            <img src="assets/3548d887d54a1ead.svg" alt="" style="height:100%;aspect-ratio:31.1526/30.2626">
+            <div class="col nw" style="gap:1.558px;color:var(--n600)">
+              <span style="font-family:'DM Sans';font-weight:700;font-size:12.468px;font-variation-settings:'opsz' 14">Formee Education</span>
+              <span style="font-family:'DM Sans';font-size:7.013px;line-height:7.792px;font-variation-settings:'opsz' 9">Student Management Portal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section class="pad" id="product">
+  <div class="wrap col" style="gap:40px">
+    <div class="col" style="gap:16px;width:760px">
+      <span class="label">Product</span>
+      <h2 class="h2">One portal for your HR team<br><span class="g">and for every member of staff.</span></h2>
+    </div>
+    <div class="col" style="gap:24px">
+      <div class="bento-row">
+        <!-- Post a job -->
+        <div class="bento" style="width:624px;height:420px;background:linear-gradient(138.09deg,#f5f5f5 0%,#e8e8e8 71.43%)">
+          <div class="feat-copy"><p class="ttl">Post a job</p><p class="sub17">Five quick steps, then publish to your careers site and LinkedIn.</p></div>
+          <div class="phone" style="left:330px;top:121px;width:250px;height:460px">
+            <div class="sb"><span class="t">9:41</span><span class="isl"></span><span class="d">●●●</span></div>
+            <p style="font-size:22px;letter-spacing:-.44px">New job</p>
+            <p class="muted" style="font-size:12px">Role</p>
+            <div class="row" style="width:206px;height:40px;border-radius:999px;background:var(--n100);padding:0 18px;font-size:14px;white-space:nowrap">Lecturer – Early Childhood</div>
+            <p class="muted" style="font-size:12px">Requirements (3)</p>
+            <div class="req"><span data-ic="d0ace693e4486390.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span>Early Childhood degree</div>
+            <div class="req"><span data-ic="d0ace693e4486390.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span>3+ years teaching</div>
+            <div class="req"><span data-ic="d0ace693e4486390.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span>Working with Children Check</div>
+          </div>
+          <div class="abs soft col" style="left:80px;top:212px;width:270px;border-radius:16px;padding:6px 16px">
+            <div class="drow"><span data-ic="f6f0c3e9ee710b09.svg" data-s="17" data-g="8.33% 16.67% 8.33% 16.66%" data-b="-6.35% -7.94%"></span><div class="col nw" style="flex:1;gap:2px"><span style="font-size:13px">Melbourne campus</span><span class="muted" style="font-size:11px">Early Childhood Education</span></div><span class="muted" style="font-size:16px">›</span></div>
+            <div class="drow"><span data-ic="4185b12f9dfcc713.svg" data-s="17" data-g="16.67% 12.5% 8.33% 12.5%" data-b="-7.06%"></span><div class="col nw" style="flex:1;gap:2px"><span style="font-size:13px">Start date</span><span class="muted" style="font-size:11px">Monday, 12 Jan</span></div><span class="muted" style="font-size:16px">›</span></div>
+            <div class="drow"><span data-ic="93e3e9e9f0096864.svg" data-s="17" data-g="12.5%" data-b="-7.06%"></span><div class="col nw" style="flex:1;gap:2px"><span style="font-size:13px">Closes in 5 days</span><span class="muted" style="font-size:11px">Applications close on 19 Dec</span></div><span class="muted" style="font-size:16px">›</span></div>
+          </div>
+        </div>
+        <!-- Hire talent -->
+        <div class="bento" style="width:432px;height:420px;background:linear-gradient(127.65deg,#f6f1ff 0%,#e4d9ff 71.43%)">
+          <div class="feat-copy"><p class="ttl">Hire talent</p><p class="sub15">Every applicant gets a match score — with the reasons.</p></div>
+          <div class="abs row" style="left:80px;top:115.21px;width:287.927px;height:321.971px;justify-content:center"><div style="transform:rotate(-8deg);width:250px;height:290px;border-radius:20px;background:#d9ccf7"></div></div>
+          <div class="abs row" style="left:64.64px;top:140px;width:304.297px;height:314.296px;justify-content:center">
+            <div class="soft col" style="transform:rotate(5deg);width:280px;border-radius:18px;padding:14px;gap:10px">
+              <div class="row" style="gap:10px">
+                <img src="assets/c197c1b6e5350a36.png" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover">
+                <div class="col" style="gap:3px"><span class="m nw" style="font-size:15px">Sophia Wilson</span><div class="row nw" style="gap:6px"><span class="m" style="background:var(--n100);border-radius:6px;padding:2px 6px;font-size:11px">92% match</span><span class="muted" style="font-size:12px">· Lecturer</span></div></div>
+              </div>
+              <div class="row" style="gap:4px"><img src="assets/d822a084031fb524.png" alt="" style="width:124px;height:120px;border-radius:8px;object-fit:cover"><img src="assets/d822a084031fb524.png" alt="" style="width:124px;height:120px;border-radius:8px;object-fit:cover"></div>
+              <p style="font-size:13px;line-height:19px;width:250px">“I can start in January and have taught for six years.”</p>
+              <button class="btn" data-toast="Interview invite sent to Sophia (prototype)." style="background:var(--n900);color:#fff;height:34px;padding:0 20px;font-size:12px;align-self:flex-start">Invite to interview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bento-row">
+        <!-- Approvals -->
+        <div class="bento" style="width:432px;height:420px;background:linear-gradient(127.65deg,#eaf8f1 0%,#c8ebd9 71.43%)">
+          <div class="feat-copy"><p class="ttl">Approvals</p><p class="sub15">Leave, overtime, trips and payments in one queue.</p></div>
+          <div class="phone" style="left:91px;top:130px;width:250px;height:420px">
+            <div class="sb"><span class="t">9:41</span><span class="isl"></span><span class="d">●●●</span></div>
+            <p style="font-size:22px;letter-spacing:-.44px">Requests</p>
+            <div class="row" style="gap:6px;font-size:11px"><span style="background:var(--n100);border-radius:999px;padding:5px 10px">Pending</span><span class="muted" style="padding:5px 10px">Done</span><span class="muted" style="padding:5px 10px">All</span></div>
+            <div class="row" style="gap:8px;padding:6px 0"><img src="assets/3f035f35146e70f0.png" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover"><div class="col nw" style="gap:1px"><span class="m" style="font-size:12px">Priya R.</span><span class="muted" style="font-size:10px">Leave · 22–24 Dec</span></div></div>
+            <div class="row" style="gap:8px;padding:6px 0"><img src="assets/d822a084031fb524.png" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover"><div class="col nw" style="gap:1px"><span class="m" style="font-size:12px">Meera J.</span><span class="muted" style="font-size:10px">Reimbursement · $86.40</span></div></div>
+          </div>
+          <div class="abs soft row" style="left:66px;top:268px;width:300px;height:100px;border-radius:14px;padding:12px;gap:10px">
+            <img src="assets/7d10f5bcad88fa05.png" alt="" style="width:40px;height:40px;border-radius:9px;object-fit:cover">
+            <div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:14px">Liam Smith</span><span class="muted" style="font-size:12px">Overtime · Week 50 · 4.5h</span><span class="muted" style="font-size:11px">Within shift rules</span></div>
+            <span class="row m" style="width:18px;height:18px;border-radius:999px;background:var(--brand);color:#fff;font-size:10px;justify-content:center">1</span>
+          </div>
+        </div>
+        <!-- Ask Formee AI -->
+        <div class="bento" style="width:624px;height:420px;background:linear-gradient(138.09deg,#f6f6f6 0%,#ededed 71.43%)">
+          <div class="feat-copy" style="top:332px"><p class="ttl">Ask Formee AI</p><p class="sub17">Ask about any candidate — answers from their application.</p></div>
+          <div class="phone" style="left:90px;top:-40px;width:260px;height:340px">
+            <div class="sb"><span class="t">9:41</span><span class="isl"></span><span class="d">●●●</span></div>
+            <img src="assets/a4a03450a7b2616f.png" alt="" style="width:228px;height:130px;border-radius:14px;object-fit:cover">
+            <p style="font-size:20px;letter-spacing:-.4px">Sophia Wilson</p>
+            <p style="font-family:'Instrument Serif',serif;font-style:italic;font-size:20px">Lecturer applicant</p>
+          </div>
+          <div class="abs soft col" style="left:300px;top:80px;width:280px;border-radius:18px;padding:16px 18px;gap:10px">
+            <div class="row" style="gap:6px"><span data-ic="f51e515f9c09a6b9.svg" data-s="15" data-g="12.5% 18.75% 25% 18.75%" data-b="-9.6%"></span><span class="m" style="font-size:13px">Formee AI</span></div>
+            <p style="font-size:14px;line-height:21px;width:244px">Sophia meets 5 of 6 requirements: an Early Childhood degree and six years teaching. No first-aid certificate listed.</p>
+            <div class="row" style="gap:10px">
+              <div class="row"><img src="assets/c197c1b6e5350a36.png" alt="" style="width:28px;height:28px;border-radius:7px;border:2px solid #fff;margin-right:-8px;object-fit:cover"><img src="assets/7d10f5bcad88fa05.png" alt="" style="width:28px;height:28px;border-radius:7px;border:2px solid #fff;margin-right:-8px;object-fit:cover"><img src="assets/3f035f35146e70f0.png" alt="" style="width:28px;height:28px;border-radius:7px;border:2px solid #fff;object-fit:cover"></div>
+              <div class="col nw" style="gap:1px"><span class="m" style="font-size:12px">Sophia Wilson</span><span class="muted" style="font-size:11px">Sources: CV, application form</span></div>
+            </div>
+          </div>
+          <div class="abs row" style="left:418px;top:292px;gap:6px;background:#e8eeff;border-radius:999px;padding:8px 14px"><span data-ic="a92925c1cfe472a6.svg" data-s="14" data-g="25% 16.67% 29.17% 16.66%" data-b="-20.26% -13.93%"></span><span class="m nw" style="font-size:14px;color:var(--brand)">Match report ready</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMEE AI ================= -->
+<section class="pad" id="ai">
+  <div class="wrap col" style="gap:40px">
+    <div class="col" style="gap:16px">
+      <span class="label"><span data-ic="bab2cf7a33d3b03a.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-13.33%"></span>Formee AI</span>
+      <h2 class="h2 nw" style="color:#000">Formee AI, built into every step.<br><span class="g">From the first job ad to the last approval.</span></h2>
+    </div>
+    <div class="col" style="gap:24px">
+      <div class="bento" style="width:1080px;height:440px;background:linear-gradient(151.49deg,#f3f5ff 0%,#dce3ff 71.43%)">
+        <div class="abs col" style="left:40px;top:40px;width:380px;gap:12px">
+          <span class="chip" style="gap:6px;background:#fff;padding:4px 10px;align-self:flex-start"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span><span class="m" style="font-size:12px;color:var(--brand)">Chat assistant</span></span>
+          <p class="m nw" style="font-size:28px;line-height:34px;letter-spacing:-.42px">Ask Formee AI</p>
+          <p class="sub17">A chat assistant on every candidate and staff page. Ask in plain words — answers come from their records, with sources.</p>
+          <div class="col" style="gap:8px;padding-top:16px" id="ask-list">
+            <button class="ask" data-q="0">Summarise her interview feedback <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></button>
+            <button class="ask" data-q="1">Does she meet the requirements? <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></button>
+            <button class="ask" data-q="2">Draft an offer for approval <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></button>
+          </div>
+        </div>
+        <div class="abs col" style="left:480px;top:40px;width:560px;height:440px;background:#fff;border-radius:16px;box-shadow:0 1px 3px #0f17290d,0 20px 48px -10px #0f17291a;overflow:hidden">
+          <div class="row" style="justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--n200)">
+            <div class="row" style="gap:10px"><img src="assets/ad0eecc86f481bbb.png" alt="" width="32" height="32"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Lecturer applicant · Shortlisted</span></div></div>
+            <span class="chip" style="gap:5px;background:var(--brand-l);padding:5px 10px"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span><span class="m" style="font-size:12px;color:var(--brand)">Ask Formee AI</span></span>
+          </div>
+          <div class="col" id="chat" style="gap:16px;padding:20px"></div>
+        </div>
+      </div>
+      <div class="bento-row">
+        <div class="bento" style="width:344px;height:440px;background:linear-gradient(120.39deg,#f5f5f5 0%,#e8e8e8 71.43%)">
+          <p class="abs ttl" style="left:32px;top:32px;width:280px">Job ads, drafted</p>
+          <p class="abs sub15" style="left:32px;top:68px;width:280px">From the title, department and requirements.</p>
+          <div class="ui-card" style="gap:14px">
+            <p class="mono muted" style="font-size:10px;letter-spacing:.6px">ROLE</p>
+            <div class="m" style="background:var(--n50);border:1px solid var(--n200);border-radius:10px;padding:9px 12px;font-size:13px">Lecturer – Early Childhood</div>
+            <button class="btn btn-p" id="gen-btn" style="padding:8px 14px;font-size:13px;gap:6px;align-self:flex-start"><span data-ic="447113a8de92017e.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-13.33%"></span>Generate with AI</button>
+            <div style="height:1px;background:var(--n200)"></div>
+            <div class="row" style="justify-content:space-between"><p class="mono muted" style="font-size:10px;letter-spacing:.6px">DESCRIPTION</p><span class="row" style="gap:4px"><span data-ic="d2f74fad1f5645a1.svg" data-s="10" data-g="12.5% 18.75% 25% 18.75%" data-b="-16%"></span><span class="m" style="font-size:11px;color:var(--brand)">Drafted by AI</span></span></div>
+            <p id="gen-text" style="font-size:13px;line-height:20px">Join our Early Childhood team as a Lecturer, teaching and mentoring students on our Melbourne campus.</p>
+            <div style="height:8px;width:244px;border-radius:4px;background:var(--n100)"></div>
+            <div style="height:8px;width:200px;border-radius:4px;background:var(--n100)"></div>
+            <div style="height:8px;width:150px;border-radius:4px;background:var(--n100)"></div>
+          </div>
+        </div>
+        <div class="bento" style="width:344px;height:440px;background:linear-gradient(120.39deg,#f6f1ff 0%,#e4d9ff 71.43%)">
+          <p class="abs ttl" style="left:32px;top:32px;width:280px">Match reports</p>
+          <p class="abs sub15" style="left:32px;top:68px;width:280px">A score, the reasons and the questions to ask.</p>
+          <div class="ui-card" style="gap:14px">
+            <div class="row" style="gap:10px"><img src="assets/9c5171f0ae4e081c.png" alt="" width="36" height="36"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Lecturer applicant</span></div></div>
+            <div class="row" style="gap:14px;background:var(--n50);border-radius:12px;padding:14px">
+              <div class="rel" style="width:64px;height:64px;flex-shrink:0">
+                <img class="abs" src="assets/5a67026310a9f881.svg" alt="" style="inset:0;width:64px;height:64px">
+                <img class="abs" src="assets/62988c7188e950e0.svg" alt="" style="inset:0;width:64px;height:64px">
+                <span class="abs m" style="left:20.5px;top:20.5px;font-size:18px;letter-spacing:-.36px;line-height:normal">86</span>
+              </div>
+              <div class="col nw" style="gap:2px"><span class="mono muted" style="font-size:10px;letter-spacing:.6px">AI MATCH</span><span class="m" style="font-size:15px;line-height:22px">Strong fit</span><span class="muted" style="font-size:12px;line-height:16px">5 of 6 requirements</span></div>
+            </div>
+            <div class="col" style="gap:8px;font-size:13px">
+              <div class="row" style="justify-content:space-between"><span class="row" style="gap:8px"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span>Early Childhood degree</span><span class="m" style="font-size:12px;color:var(--brand)">Meets</span></div>
+              <div class="row" style="justify-content:space-between"><span class="row" style="gap:8px"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span>6 years teaching</span><span class="m" style="font-size:12px;color:var(--brand)">Meets</span></div>
+              <div class="row" style="justify-content:space-between"><span class="row muted" style="gap:8px"><span data-ic="de8710830c6b8813.svg" data-s="12" data-g="50% 25% 50% 25%" data-b="-1.3px -21.67%"></span>First-aid certificate</span><span class="m muted" style="font-size:12px">Missing</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bento" style="width:344px;height:440px;background:linear-gradient(120.39deg,#eaf8f1 0%,#c8ebd9 71.43%)">
+          <p class="abs ttl" style="left:32px;top:32px;width:280px">Summaries for approvers</p>
+          <p class="abs sub15" style="left:32px;top:68px;width:280px">Every request, explained in one line.</p>
+          <div class="ui-card" style="gap:12px">
+            <div class="row" style="justify-content:space-between"><span class="m" style="font-size:15px">Requests</span><span class="m muted" id="pend" style="background:var(--n50);border:1px solid var(--n200);border-radius:999px;padding:3px 8px;font-size:11px">3 pending</span></div>
+            <div class="row" style="gap:10px"><img src="assets/0c3714630ba520ce.png" alt="" width="36" height="36"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Liam Chen</span><span class="muted" style="font-size:12px;line-height:16px">Overtime · Week 50 · 4.5h</span></div></div>
+            <div class="col" style="gap:6px;background:#f2f4fe;border-radius:12px;padding:12px">
+              <span class="row" style="gap:5px"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span><span class="m" style="font-size:11px;color:var(--brand)">AI summary</span></span>
+              <p style="font-size:13px;line-height:19px">Extra hours for the open-day setup. Within his monthly overtime limit.</p>
+            </div>
+            <div class="row" style="gap:8px" id="decide">
+              <button class="btn btn-p" data-d="Approved" style="flex:1;padding:8px 14px;font-size:13px">Approve</button>
+              <button class="btn btn-o" data-d="Declined" style="flex:1;padding:8px 14px;font-size:13px">Decline</button>
+            </div>
+            <div style="height:1px;background:var(--n200)"></div>
+            <div class="row" style="gap:10px"><img src="assets/85d46e52f6608dff.png" alt="" width="36" height="36"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Mia Patel</span><span class="muted" style="font-size:12px;line-height:16px">Leave · 22–23 Dec · 2 days</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODULES ================= -->
+<section class="pad" id="modules">
+  <div class="wrap">
+    <div class="col" style="gap:16px">
+      <span class="label">Modules</span>
+      <h2 class="h2">Everything your people team runs on<br><span class="g">on one staff list, for every company you run.</span></h2>
+    </div>
+    <div class="explorer">
+      <div class="mlist" id="mlist"></div>
+      <div class="panel">
+        <div class="abs" style="left:499px;top:-351px;width:480px;height:480px"><div class="abs" style="inset:-25%"><img src="assets/a087747d8276bb28.svg" alt="" style="width:100%;height:100%"></div></div>
+        <div class="abs" style="left:-121px;top:459px;width:520px;height:520px"><div class="abs" style="inset:-23.08%"><img src="assets/6b5c94f9cdf6dfb1.svg" alt="" style="width:100%;height:100%"></div></div>
+        <div class="inner">
+          <div class="content" id="mcontent"></div>
+          <div class="preview">
+            <div class="winbar"><img src="assets/1f7918a66b829b42.svg" alt="" style="width:39px;height:9px"><div class="url"><span data-ic="9f0c9c483e6d7185.svg" data-s="10" data-g="12.5% 16.66% 12.5% 16.67%" data-b="-13.33% -15%"></span><span id="murl"></span></div></div>
+            <div class="screen" id="mscreen" style="width:760px"><img id="mimg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORGANISATIONS ================= -->
+<section class="pad" id="organisations">
+  <div class="wrap col" style="gap:48px">
+    <div class="col" style="gap:40px">
+      <div class="col" style="gap:16px">
+        <span class="label">Organisations</span>
+        <h2 class="h2" style="width:900px">One portal, many organizations<br><span class="g">and nothing shared between them.</span></h2>
+      </div>
+      <div class="row" style="gap:64px">
+        <div class="col" style="gap:20px;width:480px">
+          <div class="row" style="gap:12px;align-items:flex-start"><span class="check-dot"><span data-ic="10e77cd61d7493c1.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span></span><p style="width:440px;font-size:16px;line-height:24px;color:var(--n600)"><b class="m" style="color:var(--n900)">Its own address.</b> People sign in at hr.formee.com/your-organisation, and every link they get points there.</p></div>
+          <div class="row" style="gap:12px;align-items:flex-start"><span class="check-dot"><span data-ic="10e77cd61d7493c1.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span></span><p style="width:440px;font-size:16px;line-height:24px;color:var(--n600)"><b class="m" style="color:var(--n900)">Its own database.</b> Staff, applicants, documents and settings are stored apart.</p></div>
+          <div class="row" style="gap:12px;align-items:flex-start"><span class="check-dot"><span data-ic="10e77cd61d7493c1.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span></span><p style="width:440px;font-size:16px;line-height:24px;color:var(--n600)"><b class="m" style="color:var(--n900)">Its own sign-in.</b> A sign-in works only in the organisation it belongs to.</p></div>
+          <div class="row" style="gap:12px;align-items:flex-start"><span class="check-dot"><span data-ic="10e77cd61d7493c1.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span></span><p style="width:440px;font-size:16px;line-height:24px;color:var(--n600)"><b class="m" style="color:var(--n900)">Its own brand.</b> Logo, colour and portal name — also per company inside a group.</p></div>
+        </div>
+        <div class="col" id="orglist" style="flex:1;gap:10px;background:var(--n50);border:1px solid var(--n200);border-radius:24px;padding:20px">
+          <button class="orgrow"><span class="slug mono">/northwind</span><span class="m" style="flex:1;font-size:15px">Northwind Learning</span><span class="row muted" style="gap:6px;font-size:12px"><span data-ic="6e24b31d3c237141.svg" data-s="13" data-g="8.33% 16.66% 8.34% 16.67%" data-b="-8.31% -10.38%"></span>Own database</span></button>
+          <button class="orgrow on"><span class="slug mono">/your-organisation</span><span class="m" style="flex:1;font-size:15px">Your organisation</span><span class="row muted" style="gap:6px;font-size:12px"><span data-ic="6e24b31d3c237141.svg" data-s="13" data-g="8.33% 16.66% 8.34% 16.67%" data-b="-8.31% -10.38%"></span>Own database</span></button>
+          <button class="orgrow"><span class="slug mono">/acme</span><span class="m" style="flex:1;font-size:15px">Acme College</span><span class="row muted" style="gap:6px;font-size:12px"><span data-ic="6e24b31d3c237141.svg" data-s="13" data-g="8.33% 16.66% 8.34% 16.67%" data-b="-8.31% -10.38%"></span>Own database</span></button>
+          <p class="muted" style="font-size:12px;text-align:right">Example names</p>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="gap:36px">
+      <div class="col" style="gap:6px;padding-top:24px">
+        <p class="ttl nw">Running a group of companies or campuses?</p>
+        <p class="sub15" style="width:700px">Set group defaults once, let each company override what it needs, and report TEQSA staff ratios by campus.</p>
+      </div>
+      <div class="row" style="gap:16px;align-items:flex-start">
+        <div class="col" style="flex:1;gap:28px;padding:40px;border-radius:28px;align-items:center;background:linear-gradient(129.39deg,#f6f1ff 0%,#e4d9ff 71.43%)">
+          <div class="col" style="gap:6px;width:100%"><p class="ttl nw">One group, many companies</p><p class="sub17" style="width:480px">Every company inherits group settings — and can override them.</p></div>
+          <div class="soft col" style="width:440px;border-radius:18px;padding:8px 18px">
+            <div class="co-row" style="justify-content:space-between"><span class="m" style="font-size:15px">Northwind Group</span><span class="m" style="background:var(--n100);border-radius:6px;padding:3px 8px;font-size:11px">Group defaults</span></div>
+            <div class="co-row"><span class="av">PL</span><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Pinnacle Learning Systems</span><span class="muted" style="font-size:11px">hr.formee.com/pinnacle</span></div><span class="tag t-or">Leave policy overridden</span></div>
+            <div class="co-row"><span class="av">NR</span><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Northwind Retail</span><span class="muted" style="font-size:11px">hr.formee.com/retail</span></div><span class="tag t-gr">Inherits all settings</span></div>
+            <div class="co-row"><span class="av">NH</span><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Northwind Health</span><span class="muted" style="font-size:11px">hr.formee.com/health</span></div><span class="tag t-or">Work calendar overridden</span></div>
+            <div class="co-row"><span class="av">NL</span><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Northwind Logistics</span><span class="muted" style="font-size:11px">hr.formee.com/logistics</span></div><span class="tag t-gr">Inherits all settings</span></div>
+          </div>
+        </div>
+        <div class="col" style="flex:1;gap:28px;padding:40px;border-radius:28px;height:487px;background:linear-gradient(129.33deg,#eaf8f1 0%,#c8ebd9 71.43%)">
+          <div class="col" style="gap:6px"><p class="ttl nw">Staff ratios by campus</p><p class="sub17" style="width:384px">TEQSA ratios by discipline and campus, in one report.</p></div>
+          <div class="soft col" style="border-radius:18px;padding:8px 18px">
+            <div class="rt m muted" style="font-size:11px;padding:10px 0"><span style="width:140px">Discipline</span><span style="width:100px">Campus</span><span style="width:60px">Ratio</span></div>
+            <div class="rt"><span style="width:140px">Business</span><span class="muted" style="width:100px">Sydney</span><span class="m" style="width:60px">1 : 24</span><span class="tag t-gr" style="padding:3px 7px">OK</span></div>
+            <div class="rt"><span style="width:140px">Nursing</span><span class="muted" style="width:100px">Melbourne</span><span class="m" style="width:60px">1 : 18</span><span class="tag t-gr" style="padding:3px 7px">OK</span></div>
+            <div class="rt"><span style="width:140px">IT</span><span class="muted" style="width:100px">Brisbane</span><span class="m" style="width:60px">1 : 31</span><span class="tag t-rd" style="padding:3px 7px">Review</span></div>
+            <div class="rt"><span style="width:140px">Education</span><span class="muted" style="width:100px">Sydney</span><span class="m" style="width:60px">1 : 21</span><span class="tag t-gr" style="padding:3px 7px">OK</span></div>
+            <div class="rt"><span style="width:140px">Design</span><span class="muted" style="width:100px">Melbourne</span><span class="m" style="width:60px">1 : 26</span><span class="tag t-gr" style="padding:3px 7px">OK</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECURITY ================= -->
+<section class="pad" id="security">
+  <div class="wrap row" style="justify-content:space-between">
+    <div class="col" style="gap:18px;width:400px">
+      <span class="label">Security</span>
+      <h2 class="h2" style="width:380px">Built for HR data<br><span class="g">people records, pay and documents.</span></h2>
+      <p style="width:340px;font-size:15px;line-height:23px;letter-spacing:-.045px;color:#000">Every organisation is kept apart, every change is recorded, and sensitive details are encrypted.</p>
+      <div class="col" style="gap:10px;background:var(--n50);border:1px solid var(--n200);border-radius:16px;padding:14px 16px;align-self:flex-start">
+        <div class="row" style="gap:8px"><span data-ic="e0efae517f538e46.svg" data-s="16" data-g="12.5%" data-b="-7.5%"></span><span class="m" style="font-size:14px">Data hosted in [your region]</span></div>
+        <p class="muted" style="width:300px;font-size:13px">Name the region and any certifications here.</p>
+        <span class="mono" style="align-self:flex-start;background:#fff7e6;border:1px dashed #f59e0b;border-radius:999px;padding:4px 10px;font-size:10px;letter-spacing:.4px;color:#b45309">PLACEHOLDER · DATA HOSTING</span>
+      </div>
+    </div>
+    <div class="sec-grid">
+      <div class="sec"><span class="box"><span data-ic="f350ed5690f6ea14.svg" data-s="16" data-g="8.33% 8.34% 16.67% 12.5%" data-b="-7.5% -7.11%"></span></span><div class="col" style="gap:4px"><p class="t">Two-step sign-in</p><p class="d">With an authenticator app.</p></div></div>
+      <div class="sec" style="border-left-width:1px"><span class="box"><span data-ic="326ead7d7dac0990.svg" data-s="16" data-g="8.33% 16.66% 8.33% 16.67%" data-b="-6.75% -8.44%"></span></span><div class="col" style="gap:4px"><p class="t">Audit log</p><p class="d">An audit log of every change.</p></div></div>
+      <div class="sec" style="border-top-width:1px"><span class="box"><span data-ic="fcb543dfbbbae8fa.svg" data-s="16" data-g="12.5% 8.34% 12.5% 8.33%" data-b="-7.5% -6.75%"></span></span><div class="col" style="gap:4px"><p class="t">Roles and permissions</p><p class="d">View and edit rights per module.</p></div></div>
+      <div class="sec" style="border-top-width:1px;border-left-width:1px"><span class="box"><span data-ic="95faf76e2515887c.svg" data-s="16" data-g="8.33% 12.5%" data-b="-6.75% -7.5%"></span></span><div class="col" style="gap:4px"><p class="t">Encrypted tax &amp; bank details</p><p class="d">Tax and bank details are encrypted.</p></div></div>
+      <div class="sec" style="border-top-width:1px"><span class="box"><span data-ic="c4d5091c58838fc4.svg" data-s="16" data-g="12.5% 8.34% 12.5% 8.33%" data-b="-7.5% -6.75%"></span></span><div class="col" style="gap:4px"><p class="t">Session management</p><p class="d">End sessions on every device.</p></div></div>
+      <div class="sec" style="border-top-width:1px;border-left-width:1px"><span class="box"><span data-ic="f016865ff4fd3de2.svg" data-s="16" data-g="8.33% 16.66% 8.33% 16.67%" data-b="-6.75% -8.44%"></span></span><div class="col" style="gap:4px"><p class="t">A database per organisation</p><p class="d">Nothing is shared between organisations.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GET STARTED ================= -->
+<section class="pad" id="get-started">
+  <div class="wrap row" style="justify-content:space-between;align-items:flex-start">
+    <div class="col" style="gap:40px;width:460px">
+      <span class="label">Get started</span>
+      <h2 class="h2 nw">Up and running in<br>three simple steps</h2>
+      <div class="col">
+        <div class="step"><span class="mono" style="font-size:14px">01</span><div class="col" style="gap:4px"><p class="m nw" style="font-size:17px;line-height:24px;letter-spacing:-.085px">Sign up and choose your address</p><p class="muted" style="width:370px;font-size:14px;line-height:21px">Create your account and pick your portal’s web address.</p></div></div>
+        <div class="step"><span class="mono" style="font-size:14px">02</span><div class="col" style="gap:4px"><p class="m nw" style="font-size:17px;line-height:24px;letter-spacing:-.085px">Verify and set up</p><p class="muted" style="width:370px;font-size:14px;line-height:21px">Confirm with the code we email you, then add your branding and companies.</p></div></div>
+        <div class="step"><span class="mono" style="font-size:14px">03</span><div class="col" style="gap:4px"><p class="m nw" style="font-size:17px;line-height:24px;letter-spacing:-.085px">Invite your team</p><p class="muted" style="width:370px;font-size:14px;line-height:21px">Bring in HR users and staff — each gets a portal invite.</p></div></div>
+      </div>
+    </div>
+    <div style="padding:12px;border-radius:34px;background:linear-gradient(125.45deg,#a8b8ff 0%,#dce4ff 71.43%)">
+      <form id="setup" class="col" style="width:480px;gap:14px;background:#fff;border-radius:26px;padding:40px 44px">
+        <div class="col" style="gap:6px;align-items:center;text-align:center"><p class="m" style="font-size:24px;letter-spacing:-.48px">Set up your workspace</p><p class="muted" style="font-size:14px">Tell us about your organisation.</p></div>
+        <label class="fl" for="orgname">Organisation name</label>
+        <div class="inp"><input id="orgname" value="Northwind Group" autocomplete="off"></div>
+        <label class="fl" for="slug">Your portal address</label>
+        <div class="inp"><span>hr.formee.com/</span><input id="slug" value="northwind" autocomplete="off"><span class="row" id="avail" style="gap:4px"><span data-ic="09f0d2f104cc6959.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span><span class="m" style="font-size:12px;color:#16a34a">Available</span></span></div>
+        <p class="fl">How many staff do you have?</p>
+        <div class="row" style="gap:6px" id="sizes"><button type="button" class="sz">1–50</button><button type="button" class="sz on">51–250</button><button type="button" class="sz">251–1,000</button><button type="button" class="sz">1,000+</button></div>
+        <p class="fl">More than one company?</p>
+        <div class="col" style="gap:14px" id="opts">
+          <button type="button" class="opt"><img src="assets/a2576a0bb4781762.svg" alt="" width="16" height="16"><div class="col nw" style="gap:2px"><span class="m" style="font-size:14px">One company</span><span class="muted" style="font-size:12px">Set up a single organisation</span></div></button>
+          <button type="button" class="opt on"><img src="assets/5bd4e1a4820faf43.svg" alt="" width="16" height="16"><div class="col nw" style="gap:2px"><span class="m" style="font-size:14px">A group of companies</span><span class="muted" style="font-size:12px">Add each company after setup</span></div></button>
+        </div>
+        <div style="height:6px"></div>
+        <div class="row" style="justify-content:center"><button class="btn btn-p" style="height:44px;padding:0 22px;font-size:15px;color:#f0f0fe">Start free trial</button></div>
+        <p class="muted" style="font-size:12px;text-align:center">Creating the workspace starts your 14-day free trial. No card needed.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pad" id="pricing">
+  <div class="wrap col" style="gap:40px">
+    <div class="col" style="gap:16px">
+      <span class="label">Pricing</span>
+      <h2 class="h2">Simple pricing<br><span class="g">every module included.</span></h2>
+    </div>
+    <div class="row" style="gap:16px;align-items:flex-start">
+      <div class="col" style="width:640px;height:536px;gap:28px;padding:40px;border-radius:28px;background:var(--n50);border:1px solid var(--n200)">
+        <div class="col nw" style="gap:4px"><p style="font-size:40px;line-height:44px;letter-spacing:-1.2px">5 days → same day</p><p class="muted" style="font-size:14px">Average leave approval time</p></div>
+        <p style="width:520px;font-size:20px;line-height:30px;letter-spacing:-.2px">“Before Formee, leave requests sat in inboxes for days. Now they follow a route, escalate on their own and land on the calendar — across all three of our campuses.”</p>
+        <div class="row" style="gap:12px"><img src="assets/c3bc9b3c162ace6b.png" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover"><div class="col nw" style="gap:2px"><span class="m" style="font-size:15px">Name Surname</span><span class="muted" style="font-size:13px">Head of People, Your Customer College</span></div></div>
+      </div>
+      <div class="col" style="width:424px;height:535px;gap:20px;padding:36px;border-radius:28px;background:#fff;border:1px solid var(--n200);box-shadow:0 12px 32px -8px #0f17290f">
+        <p class="m" style="font-size:17px">Formee HR</p>
+        <div class="row nw" style="gap:8px;align-items:flex-end"><span style="font-size:52px;line-height:56px;letter-spacing:-1.56px">$X</span><span class="muted" style="font-size:14px">per employee / month</span></div>
+        <p class="muted" style="font-size:13px">Or show “Free during beta” or “Contact us” here.</p>
+        <div style="height:1px;width:352px;background:var(--n200)"></div>
+        <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>Every module included</div>
+        <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>Unlimited companies and campuses</div>
+        <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>A careers site for each company</div>
+        <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>Formee AI — matching, summaries and drafting</div>
+        <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>Two-step sign-in and audit log</div>
+        <a href="#get-started" class="btn btn-p" style="height:48px;font-size:15px;width:100%">Start free trial</a>
+        <p class="muted" style="font-size:13px;text-align:center">14-day free trial · No card needed</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="pad" id="faq">
+  <div class="wrap row" style="gap:64px;align-items:flex-start">
+    <div class="col" style="gap:20px;width:360px;flex-shrink:0">
+      <span class="label">FAQ</span>
+      <h2 class="h2">Questions, answered <span class="g">before you start.</span></h2>
+      <p class="sub17">What teams usually ask before setting up Formee HR.</p>
+      <div style="height:12px"></div>
+      <div id="faq-contact" class="col" style="gap:16px;padding:24px;border-radius:20px;background:var(--n50);border:1px solid var(--n200)">
+        <div class="col" style="gap:6px"><p class="m" style="font-size:17px;line-height:24px">Still have a question?</p><p class="sub15" style="letter-spacing:0">Book a demo and we’ll walk you through setup for your organisation.</p></div>
+        <a href="#" data-toast="Demo booking isn’t part of this prototype." class="btn btn-p" style="height:44px;padding:0 18px;font-size:15px;line-height:22px;align-self:flex-start">Book a demo <span data-ic="172583c2037c6497.svg" data-s="16" data-g="25% 20.84% 25% 20.83%" data-b="-12.5% -10.71%"></span></a>
+      </div>
+    </div>
+    <div class="col" style="flex:1" id="faqlist">
+      <div class="q open"><button>
+        <span style="flex:1">Can we run more than one company?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Yes. Set up a group once, then add each company. Companies inherit the group’s settings and can override what they need, and each gets its own careers site.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">Do candidates need an account to apply?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>No. Candidates apply straight from your careers site with their CV and a short application form.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">Can staff use the portal too?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Yes. Every member of staff gets a portal invite to finish their own onboarding, request leave, clock in and out, and upload documents.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">Do I need a card for the free trial?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>No. Creating your workspace starts a 14-day free trial, and no card is needed.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">How does Formee AI use our data?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Formee AI answers from your organisation’s own records and shows the sources it used. Your data stays in your organisation’s own database.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">Is our data kept apart from other organisations?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Yes. Every organisation has its own address, its own database and its own sign-in — nothing is shared between organisations.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">Can we control who sees what?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Yes. Roles and permissions set view and edit rights for each module, and every change is recorded in the audit log.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">Can we use our own branding?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Yes. Set your logo, colour and portal name — and set them per company if you run a group.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING CTA ================= -->
+<section class="cta">
+  <img class="abs" src="assets/8867fc295ff33e1f.svg" alt="" style="left:calc(50% - 550px);top:430px;width:1100px;height:560px">
+  <h2 class="rel nw" style="font-size:64px;line-height:68px;letter-spacing:-2.24px;font-weight:400;text-align:center">Your people team,<br><span style="color:var(--brand)">in one place.</span></h2>
+  <p class="rel nw muted" style="font-size:18px;line-height:28px;text-align:center">Create your organisation, add your companies and campuses,<br>then invite your HR team and staff.</p>
+  <form class="rel row js-claim" style="gap:8px;padding-top:10px">
+    <label class="row" style="width:466px;height:54px;padding:0 20px;border-radius:999px;background:#fff;border:1px solid var(--n200);box-shadow:0 4px 12px #0f17330f;font-size:15px">
+      <span class="muted">hr.formee.com/</span><input placeholder="your-organisation" style="flex:1;color:var(--n900)" aria-label="Your organisation address">
+    </label>
+    <button class="btn btn-p" style="height:54px;padding:0 24px;font-size:15px">Start free trial</button>
+  </form>
+  <div class="rel" style="width:1080px;height:300px;flex-shrink:0">
+    <div class="abs row" style="left:14px;top:28.55px;width:346.261px;height:299.981px;justify-content:center">
+      <div class="cta-card" style="transform:rotate(-6deg)">
+        <p class="m" style="font-size:14px">Approvals</p>
+        <div style="height:10px"></div>
+        <div class="row nw" style="gap:8px"><div class="stat"><span class="muted" style="font-size:10px">To decide</span><span class="m" style="font-size:18px">04</span></div><div class="stat"><span class="muted" style="font-size:10px">This week</span><span class="m" style="font-size:18px">07</span></div><div class="stat"><span class="muted" style="font-size:10px">Out today</span><span class="m" style="font-size:18px">03</span></div></div>
+        <div class="lrow"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:12px">Annual leave</span><span class="muted" style="font-size:10px">3 days · from Monday</span></div><span class="tag" style="padding:3px 8px;background:#fef7e0;color:#8a6d0b">Pending</span></div>
+        <div class="lrow"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:12px">Business trip</span><span class="muted" style="font-size:10px">Melbourne campus · 2 days</span></div><span class="tag" style="padding:3px 8px;background:#e8f7ee;color:#15803d">Approved</span></div>
+        <div class="lrow"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:12px">Overtime</span><span class="muted" style="font-size:10px">Enrolment weekend · 6 h</span></div><span class="tag" style="padding:3px 8px;background:#eef2ff;color:#3f5bd8">1/2 approved</span></div>
+      </div>
+    </div>
+    <div class="abs row" style="left:733.84px;top:96px;width:340.407px;height:244.288px;justify-content:center">
+      <div class="cta-card" style="transform:rotate(6deg)">
+        <div class="row" style="gap:10px"><img src="assets/c197c1b6e5350a36.png" alt="" style="width:36px;height:36px;border-radius:10px;object-fit:cover"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Sophia Wilson</span><span class="muted" style="font-size:11px">Lecturer – Early Childhood</span></div><span class="m" style="background:var(--n900);color:#fff;border-radius:999px;padding:4px 9px;font-size:12px">92%</span></div>
+        <div style="height:12px"></div>
+        <p class="mono muted" style="font-size:9px;letter-spacing:.54px">WHY SHE MATCHES</p>
+        <div style="height:8px"></div>
+        <div class="row" style="gap:8px;padding:4px 0;font-size:12px"><span data-ic="09f0d2f104cc6959.svg" data-s="12" data-g="25% 16.66% 29.17% 16.67%" data-b="-23.64% -16.25%"></span>Early Childhood degree</div>
+        <div class="row" style="gap:8px;padding:4px 0;font-size:12px"><span data-ic="09f0d2f104cc6959.svg" data-s="12" data-g="25% 16.66% 29.17% 16.67%" data-b="-23.64% -16.25%"></span>6 years teaching</div>
+        <div class="row" style="gap:8px;padding:4px 0;font-size:12px"><span data-ic="09f0d2f104cc6959.svg" data-s="12" data-g="25% 16.66% 29.17% 16.67%" data-b="-23.64% -16.25%"></span>Working with Children Check</div>
+        <div style="height:10px"></div>
+        <span class="row" style="gap:6px;background:var(--brand-l);border-radius:8px;padding:7px 10px;align-self:flex-start"><span data-ic="0a626975578dcfe4.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-12%"></span><span class="m" style="font-size:11px;color:var(--brand)">AI summary ready</span></span>
+      </div>
+    </div>
+    <div class="abs cta-card" style="left:340px;top:20px;width:400px;padding:18px 18px 16px">
+      <div class="row nw" style="justify-content:space-between"><span class="m" style="font-size:15px">Staff List</span><span class="row" style="gap:12px;font-size:11px" id="stafftabs"><button class="m" data-f="all">Current</button><button class="muted" data-f="Incoming">Incoming</button><button class="muted" data-f="Invite pending">Invites</button></span></div>
+      <div style="height:8px"></div>
+      <div id="staffrows">
+        <div class="srow" data-s="Current"><img src="assets/a1453658477cc69c.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Lecturer</span><span class="muted" style="font-size:11px">Academic · Full-time</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#e8f7ee;color:#15803d">Current</span></div>
+        <div class="srow" data-s="Current"><img src="assets/f1b21c842a19242e.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Student Services Officer</span><span class="muted" style="font-size:11px">Student Services · Part-time</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#e8f7ee;color:#15803d">Current</span></div>
+        <div class="srow" data-s="Incoming"><img src="assets/70e0c36bf3c04920.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Learning Designer</span><span class="muted" style="font-size:11px">Academic · starts next month</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#eef2ff;color:#3f5bd8">Incoming</span></div>
+        <div class="srow" data-s="Invite pending"><img src="assets/028693622282a0bd.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">HR Coordinator</span><span class="muted" style="font-size:11px">Human Resources · invite sent</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#fef7e0;color:#8a6d0b">Invite pending</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <img class="abs" src="assets/8492b31f5c1a9b4d.svg" alt="" style="left:calc(50% - 920px);top:-260px;width:900px;height:420px">
+  <div class="wrap rel">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;padding:88px 0 56px">
+      <div class="col" style="gap:22px;width:380px">
+        <a href="#top" class="row" style="gap:9px"><span class="rel" style="width:32.941px;height:32px"><span class="abs" style="inset:-0.7% -0.67% -0.7% -0.68%"><img src="assets/8babb09745b9e3ac.svg" alt="" style="width:100%;height:100%"></span></span><span class="m" style="font-size:16px">Formee HR</span></a>
+        <p style="width:340px;font-size:15px;line-height:23px;color:var(--n450)">The HR portal your people team runs on — with a secure space of its own for every organisation.</p>
+        <form class="col js-claim" style="gap:10px">
+          <p class="m" style="font-size:13px;color:var(--n300)">Sign in to your organisation</p>
+          <label class="row" style="gap:6px;width:340px;height:44px;padding:4px 4px 4px 16px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff24;font-size:14px">
+            <span style="color:var(--n450)">hr.formee.com/</span><input placeholder="your-organisation" style="flex:1;min-width:0;color:#fff" aria-label="Your organisation address">
+            <button class="row" style="width:36px;height:36px;border-radius:999px;background:var(--brand);justify-content:center" aria-label="Go"><span data-ic="daf77bc664167092.svg" data-s="16" data-g="20.83% 20.83% 20.84% 20.83%" data-b="-11.79%"></span></button>
+          </label>
+        </form>
+      </div>
+      <div class="row" style="gap:64px;align-items:flex-start">
+        <div class="fcol"><p class="h">PRODUCT</p><a href="#modules">Recruitment</a><a href="#modules">Staff records</a><a href="#modules">Approvals</a><a href="#modules">Time &amp; attendance</a><a href="#ai">Formee AI</a></div>
+        <div class="fcol"><p class="h">ORGANISATIONS</p><a href="#organisations">How it works</a><a href="#organisations">Groups &amp; campuses</a><a href="#get-started">Get started</a><a href="#get-started">Sign up</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
+        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq-contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="col" style="gap:40px">
+      <div class="row" style="justify-content:space-between;padding:22px 28px;border-radius:20px;background:#ffffff0a;border:1px solid #ffffff1a">
+        <div class="col nw" style="gap:4px"><p class="m" style="font-size:17px">Ready when you are.</p><p style="font-size:14px;color:var(--n450)">14-day free trial · No card needed · Live in 3 minutes</p></div>
+        <div class="row" style="gap:10px"><a href="#get-started" class="btn btn-p" style="height:44px;padding:0 20px;font-size:14px">Start free trial</a><a href="#faq-contact" class="btn" style="height:44px;padding:0 20px;font-size:14px;border:1px solid #ffffff40">Book a demo</a></div>
+      </div>
+      <div class="row" style="justify-content:space-between;padding:24px 0;border-top:1px solid #ffffff1a">
+        <p style="font-size:13px;color:var(--n450)">© 2026 Formee HR. All rights reserved.</p>
+        <div class="row" style="gap:32px">
+          <div class="row" style="gap:24px;font-size:13px;color:var(--n450)"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+          <div class="row" style="gap:8px">
+            <a href="#" class="soc" aria-label="LinkedIn"><span data-ic="7aee4e3b01cf5597.svg" data-s="15" data-g="8.33%" data-b="-7.2%"></span></a>
+            <a href="#" class="soc" aria-label="X"><span data-ic="468d62dd1e4b20b5.svg" data-s="15" data-g="16.67%" data-b="-9%"></span></a>
+            <a href="#" class="soc" aria-label="Instagram"><span data-ic="55fa3308388042a2.svg" data-s="15" data-g="8.33%" data-b="-7.2%"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- icon expander: reproduces Figma's icon frame / group / stroke-bleed nesting ---------- */
+function icons(root){
+  root.querySelectorAll('[data-ic]').forEach(e=>{
+    if(e.dataset.done) return; e.dataset.done=1;
+    e.classList.add('ic'); e.style.width=e.style.height=e.dataset.s+'px';
+    e.innerHTML=`<i style="inset:${e.dataset.g||0}"><b style="inset:${e.dataset.b||0}"><img alt="" src="assets/${e.dataset.ic}"></b></i>`;
+  });
+}
+
+/* ---------- toast ---------- */
+const toastEl=document.getElementById('toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2400)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}});
+
+/* ---------- Modules explorer ---------- */
+const S=(f,g,b)=>({f,g,b});
+const I={
+  fca9:S('fca9256b3b053b48.svg','12.5%','-5%'), d9de:S('d9de1104c9454d85.svg','12.5%','-5%'),
+  r7830:S('7830bf2f015b491a.svg','12.5% 20.83% 12.5% 29.17%','-5% -7.5%'), d666:S('d666e4431ddd182b.svg','12.5% 18.75% 25% 18.75%','-6%'),
+  c323:S('c323292d60c0c71b.svg','20.83% 12.5%','-6.43% -5%'), d5d68:S('5d684757284de7cd.svg','16.67% 8.33% 12.5% 8.33%','-5.29% -4.5%'),
+  c0cff:S('0cff9e4692f09078.svg','12.5% 16.67%','-5% -5.63% -5% -5.62%'), b04b4:S('04b4b2f42a764b74.svg','20.83% 20.83% 16.67% 20.83%','-6% -6.43%')
+};
+const M=[
+ {name:'Recruitment',icon:S('5cf75a2e277db6b2.svg','12.5% 12.5% 16.67% 12.5%','-5.29% -5%'),title:'Recruitment.',desc:'From the first job post to a signed offer — with a careers site for every company and AI that explains every match.',
+  url:'jobs',img:'43db17e23fdbe74b.png',h:511,ih:103.72,it:-3.72,tools:[
+  ['Job posts','Drafted by AI in five steps.',I.r7830,1],['Careers site','One for each company.',S('0520b85cc10886e2.svg','12.5%','-5%')],
+  ['Candidates','A board for every job.',S('3da8ad10b740360f.svg','16.67% 12.5%','-5.63% -5%')],['Match reports','A score with its reasons.',I.d666,1],
+  ['Talent pool','Past applicants, ready to invite.',S('b3688e2576bb4ad7.svg','16.67% 12.5%','-5.63% -5% -5.62% -5%')],['Offers','Sent for approval.',S('8a016bfe0e80c0f6.svg','8.33%','-4.5%')]]},
+ {name:'Staff records',icon:S('a68fcb49f45f184b.svg','16.67% 8.33% 12.5% 8.33%','-5.29% -4.5%'),title:'Staff records.',desc:'Every person in one place — from incoming staff on their first day to past staff on their last.',
+  url:'staff',img:'e8f6eea23fac3da3.png',h:427,ih:104.45,it:-4.45,tools:[
+  ['Staff profiles','Personal, job, pay and documents.',I.c323],['Portal invites','Staff finish their own onboarding.',I.d5d68],
+  ['Incoming to past','Every stage, tracked.',I.c0cff],['Ask Formee AI','Ask about anyone on their profile.',I.d666,1]]},
+ {name:'Organisation',icon:S('1f25218132b3426d.svg','12.5%','-5%'),title:'Organisation.',desc:'Companies, departments, teams and positions — with an org chart that follows your reporting lines.',
+  url:'org-chart',img:'4d300e7d45b236ee.png',h:413,ih:104.6,it:-4.6,tools:[
+  ['Companies','Each with its own brand.',S('8c59b6e48af733f0.svg','12.5%','-5%')],['Departments and teams','Grouped the way you work.',S('c89a2ba54736a1a3.svg','16.67% 8.33% 12.5% 8.33%','-5.29% -4.5%')],
+  ['Positions','Reporting lines built in.',I.c323],['Org chart','Drawn from reporting lines.',S('fb6492bb0bd4d953.svg','12.5%','-5%')]]},
+ {name:'Approvals',icon:S('9fbb5eec0c7decdd.svg','12.5%','-5%'),title:'Approvals.',desc:'Leave, overtime, trips and payments follow a route you set — with reminders and escalation built in.',
+  url:'approvals',img:'acd490d3b54d2019.png',h:413,ih:104.6,it:-4.6,tools:[
+  ['Leave','With a route to approve.',I.fca9],['Overtime and trips','Logged in one place.',I.d9de],['Reimbursements','Routed to the right person.',I.r7830],
+  ['Escalation','Rules and reminders you set.',I.c0cff],['AI summaries','One line for approvers.',I.d666,1]]},
+ {name:'Time and attendance',icon:S('569210e8f2e25c6e.svg','12.5%','-5%'),title:'Time and attendance.',desc:'Shifts, clock-ins and corrections, with day, week and month views for every team.',
+  url:'attendance',img:'e8a9ffbb8c11853c.png',h:403,ih:104.72,it:-4.72,tools:[
+  ['Work shifts','Plan and assign.',I.fca9],['Clock in and out','From the staff portal.',I.d9de],
+  ['Corrections','Sent for approval.',S('fa5b31909c1e423c.svg','12.5%','-5%')],['Day, week, month','Every team at a glance.',I.b04b4]]},
+ {name:'Events',icon:S('79ef5b0bad259fe2.svg','12.5%','-5%'),title:'Events.',desc:'Plan staff events with sessions, then publish them to the right people.',
+  url:'events',img:'c06c595cf058963e.png',h:460,ih:104.13,it:-4.13,tools:[
+  ['Sessions','One day or many.',I.fca9],['AI session ideas','From the event details.',I.d666,1],['Publish to staff','With documents attached.',S('4bd82331be62f7d0.svg','8.33%','-4.5%')]]},
+ {name:'Emails',icon:S('87cd865a7e6f9511.svg','20.83% 12.5%','-6.43% -5%'),title:'Emails.',desc:'Templates for every message — sent now or on a schedule.',
+  url:'emails',img:'24de1ef1d5698b25.png',h:380,ih:105.01,it:-5.01,tools:[
+  ['Templates','Drafted with AI.',S('b719f26d57982aba.svg','20.83% 12.5%','-6.43% -5%'),1],['Send or schedule','Now or at a set time.',I.d9de],['Sent and scheduled','Every message in one list.',I.r7830]]},
+ {name:'Documents',icon:S('bb10ca6f9664a2e1.svg','12.5% 20.83% 12.5% 29.17%','-5% -7.5%'),title:'Documents.',desc:'Numbered HR documents issued as PDF, with review dates and staff uploads.',
+  url:'documents',img:'9629a8b4cbd7fb90.png',h:380,ih:105.01,it:-5.01,tools:[
+  ['Templates','Described, then drafted by AI.',I.r7830,1],['Numbered PDFs','With review dates.',S('31d5304adbe54a47.svg','16.67% 12.5%','-5.63% -5% -5.62% -5%')],['Staff uploads','Requested and collected.',I.d5d68]]},
+ {name:'Staff ratio',icon:S('ab7ac5badad1c959.svg','20.83% 20.83% 16.67% 20.83%','-6% -6.43%'),title:'Staff ratio.',desc:'TEQSA staff ratios by discipline and campus, in one report.',
+  url:'staff-ratio',img:'0d32fb9d0949c03e.png',h:413,ih:104.6,it:-4.6,tools:[
+  ['Ratios by campus','By discipline and campus.',I.b04b4],['Ratio reporting','A table ready to submit.',I.r7830]]}
+];
+const ic=(o,s)=>`<span data-ic="${o.f}" data-s="${s}" data-g="${o.g}" data-b="${o.b}"></span>`;
+const aiBadge=`<span class="chip ai-b">${ic({f:'0c1d76d677165448.svg',g:'12.5% 18.75% 25% 18.75%',b:'-19.56%'},9)}AI</span>`;
+const mlist=document.getElementById('mlist'),mc=document.getElementById('mcontent');
+mlist.innerHTML=M.map((m,i)=>`<button class="mitem${i?'':' on'}" data-i="${i}">${ic(m.icon,20)}<span style="flex:1">${m.name}</span><span class="n">${m.tools.length}</span></button>`).join('');
+function showModule(i){
+  const m=M[i];
+  mlist.querySelectorAll('.mitem').forEach((b,j)=>b.classList.toggle('on',j==i));
+  mc.innerHTML=`<div class="col" style="gap:10px"><p style="font-size:32px;line-height:40px;letter-spacing:-.64px">${m.title}</p><p class="muted" style="width:540px;font-size:16px;line-height:26px">${m.desc}</p></div>
+   <div class="tools">${m.tools.map(t=>`<div class="tool">${ic(t[2],20)}<div class="col" style="flex:1;gap:2px"><p class="tt">${t[0]}${t[3]?aiBadge:''}</p><p class="td">${t[1]}</p></div></div>`).join('')}</div>`;
+  mc.classList.remove('fade-in');void mc.offsetWidth;mc.classList.add('fade-in');
+  document.getElementById('murl').textContent='hr.formee.com/your-organisation/'+m.url;
+  const sc=document.getElementById('mscreen'),im=document.getElementById('mimg');
+  sc.style.height=m.h+'px';im.src='assets/'+m.img;im.style.height=m.ih+'%';im.style.top=m.it+'%';im.alt=m.name+' screen';
+  icons(document);
+}
+mlist.addEventListener('click',e=>{const b=e.target.closest('.mitem');if(b)showModule(+b.dataset.i)});
+showModule(0);
+
+/* ---------- Ask Formee AI chat ---------- */
+const sparkle=`<span class="ai-dot">${ic({f:'eb132d4099e36bc4.svg',g:'12.5% 18.75% 25% 18.75%',b:'-12.31%'},13)}</span>`;
+const srcs=a=>`<div class="row" style="gap:6px"><span class="mono muted" style="font-size:10px;letter-spacing:.4px">SOURCES</span>${a.map(s=>`<span class="pill-s" style="padding:3px 8px">${s}</span>`).join('')}</div>`;
+const QA=[
+ ['Summarise her interview feedback',`<p style="font-size:14px;line-height:21px">Both interviewers rated Sophia strongly for classroom practice and rapport with students. One asked to confirm her first-aid certificate before an offer.</p>${srcs(['Interview feedback','Resume'])}`],
+ ['Does she meet the requirements?',`<p style="font-size:14px;line-height:21px">Sophia meets 5 of 6 requirements: an Early Childhood degree and six years teaching. No first-aid certificate listed.</p>${srcs(['Resume','Screening answers'])}`],
+ ['Draft an offer for approval',`<p style="font-size:14px;line-height:21px">Here’s a draft offer for Lecturer – Early Childhood, starting 20 Jan.</p>
+   <div class="row" style="justify-content:space-between;border:1px solid var(--n200);border-radius:10px;padding:10px 12px"><div class="col nw"><span class="m" style="font-size:13px;line-height:18px">Offer draft · Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Ready to send for approval</span></div><button class="btn btn-p" data-toast="Offer sent for approval (prototype)." style="padding:6px 12px;font-size:12px">Send for approval</button></div>`]
+];
+const chat=document.getElementById('chat');
+function addQA(i,anim){
+  const [q,a]=QA[i];
+  const u=document.createElement('div');u.className='row'+(anim?' msg-in':'');u.style.justifyContent='flex-end';u.innerHTML=`<div class="bubble-u nw">${q}</div>`;
+  const r=document.createElement('div');r.className='row'+(anim?' msg-in':'');r.style.cssText='gap:10px;align-items:flex-start;animation-delay:.25s';r.innerHTML=`${sparkle}<div class="col" style="flex:1;gap:10px">${a}</div>`;
+  chat.append(u,r);
+  while(chat.children.length>4) chat.firstElementChild.remove();
+  icons(chat);
+}
+addQA(0);addQA(2);
+document.getElementById('ask-list').addEventListener('click',e=>{const b=e.target.closest('.ask');if(b)addQA(+b.dataset.q,true)});
+
+/* ---------- Job ad generate ---------- */
+const ads=['Join our Early Childhood team as a Lecturer, teaching and mentoring students on our Melbourne campus.','We’re looking for a Lecturer to lead Early Childhood units, support placements and help students grow into confident educators.','Teach, mentor and shape future educators as a Lecturer in Early Childhood on our Melbourne campus.'];
+let adi=0;
+document.getElementById('gen-btn').addEventListener('click',()=>{const p=document.getElementById('gen-text');p.style.opacity=.3;setTimeout(()=>{adi=(adi+1)%ads.length;p.textContent=ads[adi];p.style.transition='opacity .3s';p.style.opacity=1},350)});
+
+/* ---------- Approver buttons ---------- */
+document.getElementById('decide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const box=document.getElementById('decide');box.innerHTML=`<span class="tag ${b.dataset.d=='Approved'?'t-gr':'t-rd'}" style="font-size:12px;padding:8px 14px;flex:1;text-align:center">${b.dataset.d} · Liam Chen</span>`;
+  document.getElementById('pend').textContent='2 pending';});
+
+/* ---------- Org list ---------- */
+document.getElementById('orglist').addEventListener('click',e=>{const b=e.target.closest('.orgrow');if(!b)return;document.querySelectorAll('.orgrow').forEach(x=>x.classList.toggle('on',x==b))});
+
+/* ---------- Setup form ---------- */
+const orgname=document.getElementById('orgname'),slug=document.getElementById('slug'),avail=document.getElementById('avail');
+let slugEdited=false;
+orgname.addEventListener('input',()=>{if(!slugEdited){slug.value=orgname.value.toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9-]/g,'');checkSlug()}});
+slug.addEventListener('input',()=>{slugEdited=true;slug.value=slug.value.toLowerCase().replace(/[^a-z0-9-]/g,'');checkSlug()});
+function checkSlug(){avail.style.visibility=slug.value.length>=2?'visible':'hidden'}
+document.getElementById('sizes').addEventListener('click',e=>{const b=e.target.closest('.sz');if(b)document.querySelectorAll('.sz').forEach(x=>x.classList.toggle('on',x==b))});
+document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+  document.querySelectorAll('.opt').forEach(x=>{const on=x==b;x.classList.toggle('on',on);x.querySelector('img').src='assets/'+(on?'5bd4e1a4820faf43.svg':'a2576a0bb4781762.svg')})});
+document.getElementById('setup').addEventListener('submit',e=>{e.preventDefault();toast(`Workspace hr.formee.com/${slug.value||'your-organisation'} would be created (prototype).`)});
+document.querySelectorAll('.js-claim').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const v=f.querySelector('input').value.trim();
+  if(v){slug.value=v.toLowerCase().replace(/[^a-z0-9-]/g,'');slugEdited=true;checkSlug()}document.getElementById('get-started').scrollIntoView({behavior:'smooth'})}));
+
+/* ---------- FAQ accordion ---------- */
+document.getElementById('faqlist').addEventListener('click',e=>{const b=e.target.closest('.q>button');if(!b)return;const q=b.parentElement,open=q.classList.contains('open');
+  document.querySelectorAll('.q').forEach(x=>x.classList.remove('open'));if(!open)q.classList.add('open')});
+
+/* ---------- Staff list tabs ---------- */
+document.getElementById('stafftabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#stafftabs button').forEach(x=>{x.classList.toggle('m',x==b);x.classList.toggle('muted',x!=b)});
+  document.querySelectorAll('#staffrows .srow').forEach(r=>r.style.display=(b.dataset.f=='all'||r.dataset.s==b.dataset.f)?'':'none')});
+
+icons(document);
+
+/* ---------- Product mega menu ---------- */
+(()=>{
+  const hero=document.querySelector('.hero'),nav=hero.querySelector('.nav'),trig=document.getElementById('prodTrigger'),
+        menu=document.getElementById('prodMenu'),scrim=document.getElementById('prodScrim');
+  let t=0;
+  const set=open=>{clearTimeout(t);hero.classList.toggle('pm-open',open);nav.classList.toggle('open',open);
+    trig.classList.toggle('on',open);trig.setAttribute('aria-expanded',open)};
+  const isOpen=()=>hero.classList.contains('pm-open');
+  const later=open=>{clearTimeout(t);t=setTimeout(()=>set(open),open?80:180)};   // small hover intent
+  trig.addEventListener('pointerenter',()=>later(true));
+  trig.addEventListener('click',e=>{e.preventDefault();set(!isOpen())});
+  [trig,menu].forEach(el=>el.addEventListener('pointerleave',e=>{if(!menu.contains(e.relatedTarget)&&e.relatedTarget!==trig&&!trig.contains(e.relatedTarget))later(false)}));
+  menu.addEventListener('pointerenter',()=>clearTimeout(t));
+  scrim.addEventListener('click',()=>set(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);trig.focus()}});
+  addEventListener('scroll',()=>{if(isOpen()&&scrollY>60)set(false)},{passive:true});
+  menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+    if(a.dataset.m!=null)showModule(+a.dataset.m);set(false)});
+})();
+
+/* ---------- Hero: screen + cards as one 3D layer (scroll flatten, hover tilt) ---------- */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero=document.querySelector('.hero'),shot=hero.querySelector('.shot'),device=hero.querySelector('.device');
+
+  // The layer starts tilted back and flattens as you scroll; hovering tilts it toward the cursor
+  if(!reduce){
+    const stage=hero.querySelector('.stage');
+    let tx=0,ty=0,cx=0,cy=0,raf=0;                                        // tilt target / current (-1..1)
+    const render=()=>{
+      cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;
+      const p=Math.min(Math.max(scrollY/480,0),1),e=1-Math.pow(1-p,3);    // ease-out
+      device.style.transform=`rotateX(${14*(1-e)-cy*3}deg) rotateY(${cx*3}deg) scale(${.94+.06*e})`;
+      raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)?requestAnimationFrame(render):0;
+    };
+    const kick=()=>{if(!raf)raf=requestAnimationFrame(render)};
+    addEventListener('scroll',()=>{if(scrollY<1500)kick()},{passive:true});
+    render();
+    // background: soft glow follows the cursor
+    // screen + cards: one hover zone (the screen plus the cards hanging off its edges)
+    const clamp=v=>Math.max(-1,Math.min(1,v)),M=90;
+    const release=()=>{if(shot.classList.contains('hot')){tx=ty=0;shot.classList.remove('hot');kick()}};
+    hero.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+      stage.style.setProperty('--mx',(e.clientX-r.left)+'px');stage.style.setProperty('--my',(e.clientY-r.top)+'px');hero.classList.add('hot');
+      const s=shot.getBoundingClientRect();
+      const inZone=e.clientX>s.left-M&&e.clientX<s.right+M&&e.clientY>s.top-M&&e.clientY<s.bottom;
+      if(!inZone)return release();
+      tx=clamp((e.clientX-s.left)/s.width*2-1);ty=clamp((e.clientY-s.top)/s.height*2-1);
+      shot.style.setProperty('--sx',(e.clientX-s.left)+'px');shot.style.setProperty('--sy',(e.clientY-s.top)+'px');
+      shot.classList.add('hot');kick()});
+    hero.addEventListener('pointerleave',()=>{hero.classList.remove('hot');release()});
+  }
+})();
+</script>
+</body>
+</html>
