@@ -73,12 +73,6 @@ textarea,select{font:inherit;color:inherit;border:0;background:none;outline:none
 .expect{display:flex;flex-direction:column;gap:12px;padding-top:8px;list-style:none}
 .expect li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:22px}
 .expect .d{width:22px;height:22px;border-radius:999px;background:var(--brand-l);display:flex;align-items:center;justify-content:center}
-.contact{display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:1px solid var(--n200);scroll-margin-top:40px}
-.contact .k{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:var(--n600)}
-.contact .p{display:flex;align-items:center;justify-content:space-between;font-size:15px;line-height:22px;color:var(--n600)}
-.contact .p a{font-weight:500;color:var(--n900);transition:color .15s}
-.contact .p a:hover{color:var(--brand)}
-.contact .p i{font-style:normal;font-size:14px;color:var(--n500)}
 .dform{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding:36px;background:#fff;border:1px solid var(--n200);border-radius:24px;box-shadow:0 1px 3px 0 #0f17290a,0 24px 56px -16px #0f172914}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .f{display:flex;flex-direction:column;gap:8px;min-width:0;border:0}
@@ -227,22 +221,6 @@ textarea,select{font:inherit;color:inherit;border:0;background:none;outline:none
         <li><span class="d"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span></span>How Formee AI works with your roles and data</li>
         <li><span class="d"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span></span>Setting up a group of companies or campuses</li>
       </ul>
-      <div class="contact" id="contact">
-        <div class="col" style="gap:4px;align-items:flex-start">
-          <p class="k"><span data-ic="7242a7d2dc223870.svg" data-s="14" data-g="20.83% 12.5%" data-b="-11.02% -8.57%"></span>Email</p>
-          <a href="mailto:contact@formeeeducation.com" class="m" style="font-size:15px;line-height:22px;color:var(--brand)">contact@formeeeducation.com</a>
-        </div>
-        <div class="col" style="gap:10px">
-          <p class="k"><span data-ic="f6d2ec582b1bcc15.svg" data-s="14" data-g="8.33% 8.34% 8.71% 8.71%" data-b="-7.75%"></span>Phone</p>
-          <p class="p">Australia (Melbourne)<a href="tel:+61430156150">+61 430 156 150</a></p>
-          <p class="p">USA<a href="tel:+18476507505">+1 (847) 650-7505</a></p>
-          <p class="p">UK<i>Number coming soon</i></p>
-          <p class="p">Japan<a href="tel:+17865911494">+1 786-591-1494</a></p>
-          <p class="p">China<a href="tel:+8618618626141">+86 186 1862 6141</a></p>
-          <p class="p">India<a href="tel:+918147999137">+91 81479 99137</a></p>
-          <p class="p">Malaysia<i>Number coming soon</i></p>
-        </div>
-      </div>
     </div>
     <form class="dform" id="demoForm" novalidate>
       <div class="col" style="gap:4px"><h2 class="m" style="font-size:22px;line-height:28px;letter-spacing:-.22px">Request a demo</h2><p class="muted" style="font-size:14px;line-height:21px">Fields marked optional can be left blank.</p></div>
@@ -252,7 +230,7 @@ textarea,select{font:inherit;color:inherit;border:0;background:none;outline:none
       </div>
       <div class="two">
         <div class="f"><label class="l" for="dOrg">Organisation</label><input id="dOrg" name="organisation" placeholder="Organisation or company" autocomplete="organization" required aria-describedby="eOrg"><p class="err" id="eOrg">Enter your organisation.</p></div>
-        <div class="f"><label class="l" for="dStaff">Number of staff</label><div class="sel"><select id="dStaff" name="staff" required aria-describedby="eStaff"><option value="" disabled selected hidden>Choose a range</option><option>1–50</option><option>51–250</option><option>251–1,000</option><option>1,000+</option></select><span class="cv"><span data-ic="863ed4817f4d10fe.svg" data-s="16" data-g="37.5% 25%" data-b="-25% -12.5%"></span></span></div><p class="err" id="eStaff">Choose a range.</p></div>
+        <div class="f"><label class="l" for="dIndustry">Industry</label><div class="sel"><select id="dIndustry" name="industry" required aria-describedby="eIndustry"><option value="" disabled selected hidden>Choose your industry</option><option>Education and training</option><option>Early childhood</option><option>Healthcare</option><option>Professional services</option><option>Retail and hospitality</option><option>Manufacturing</option><option>Technology</option><option>Government</option><option>Not-for-profit</option><option>Other</option></select><span class="cv"><span data-ic="863ed4817f4d10fe.svg" data-s="16" data-g="37.5% 25%" data-b="-25% -12.5%"></span></span></div><p class="err" id="eIndustry">Choose your industry.</p></div>
       </div>
       <fieldset class="f" style="gap:10px"><legend class="l" style="float:left">Modules you’d like to see <span>optional</span></legend>
         <div class="chips">
@@ -287,7 +265,7 @@ textarea,select{font:inherit;color:inherit;border:0;background:none;outline:none
       <div class="row" style="gap:64px;align-items:flex-start">
         <div class="fcol"><p class="h">PRODUCT</p><a href="index.html#modules">Recruitment</a><a href="index.html#modules">Staff records</a><a href="index.html#modules">Approvals</a><a href="index.html#modules">Time &amp; attendance</a><a href="index.html#ai">Formee AI</a></div>
         <div class="fcol"><p class="h">ORGANISATIONS</p><a href="index.html#organisations">How it works</a><a href="index.html#organisations">Groups &amp; campuses</a><a href="index.html#get-started">Get started</a><a href="book-a-demo.html">Book a demo</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
-        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="index.html#security">Security</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="#contact">Contact</a></div>
+        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="index.html#security">Security</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="#demoForm">Contact</a></div>
       </div>
     </div>
     <div class="col" style="gap:40px">
