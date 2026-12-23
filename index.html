@@ -112,11 +112,10 @@ section.pad{padding:112px 0}
 .hero h1{font-size:76px;line-height:82px;letter-spacing:-3.04px;font-weight:400;text-align:center;margin-top:28px;white-space:nowrap}
 .hero h1 .grad{background:linear-gradient(to right,#4f6de6,#8a63f0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lede{width:660px;text-align:center;font-size:19px;line-height:30px;color:var(--n600);margin-top:24px}
-.hero .addr{display:flex;align-items:center;width:580px;height:60px;margin:36px 0 16px;padding:0 5px 0 24px;border-radius:999px;background:#fff;border:1px solid var(--n200);box-shadow:0 12px 32px -10px #4f6de624;font-size:17px;line-height:24px;cursor:text;transition:border-color .15s,box-shadow .15s}
-.hero .addr:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px #4f6de61f,0 12px 32px -10px #4f6de624}
-.hero .addr input{flex:1;min-width:0;font-size:17px;line-height:24px;color:var(--n900);outline:none}
-.hero .addr input::placeholder{color:var(--n500);opacity:1}
-.hero .addr .btn{height:48px;padding:0 22px;font-size:16px;line-height:24px}
+.ctas{display:flex;gap:12px}
+.hero .ctas{margin:36px 0 16px}
+.ctas .btn{height:52px;padding:0 24px;font-size:16px;line-height:24px}
+.ctas .btn-p{box-shadow:0 10px 24px -8px #4f6de659}
 .shot{position:absolute;left:158px;top:646px;background:#ffffff99;border:1px solid #ffffffe6;border-radius:20px;padding:10px;box-shadow:0 1px 3px #0f17290d,0 30px 80px -12px #0f172924;z-index:1}
 .win{background:#fff;border:1px solid var(--n200);border-radius:12px;overflow:hidden}
 .winbar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--n50);border-bottom:1px solid var(--n200)}
@@ -272,15 +271,23 @@ section.pad{padding:112px 0}
 
 /* ---------- GET STARTED ---------- */
 .step{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--n200)}
-.inp{display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:999px;background:var(--n100);padding:0 18px;font-size:14px;transition:box-shadow .15s,background .15s}
-.inp:focus-within{background:#fff;box-shadow:0 0 0 1.5px var(--brand)}
-.inp input{flex:1;min-width:0}
-.fl{font-size:13px;font-weight:500}
-.sz{border-radius:999px;padding:10px 14px;font-size:13px;background:var(--n100);color:var(--n600);transition:.15s}
-.sz:hover{background:var(--n200)}
-.sz.on{background:var(--n900);color:#fff;font-weight:500}
-.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--n100);border:1px solid transparent;text-align:left;width:100%;transition:.15s}
-.opt.on{background:#fff;border-color:var(--n900)}
+.ws{width:480px;display:flex;flex-direction:column;gap:16px;background:#fff;border-radius:26px;padding:40px 44px}
+.mini{border:1px solid var(--n200);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 16px 40px -12px #0f172914}
+.mini .bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--n50);border-bottom:1px solid var(--n200)}
+.mini .url{display:flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--n200);border-radius:6px;background:#fff;font-size:12px;line-height:16px;color:var(--n600)}
+.mini .body{display:flex;flex-direction:column;gap:16px;padding:18px}
+.mini .logo{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1.5px dashed var(--n200);border-radius:12px;background:var(--n50)}
+.prog{height:6px;border-radius:3px;background:var(--n100);overflow:hidden}
+.prog i{display:block;width:235px;height:6px;border-radius:3px;background:var(--brand)}
+.todo{border:1px solid var(--n200);border-radius:12px;overflow:hidden;font-size:14px;line-height:20px;color:var(--n600)}
+.todo>div{display:flex;align-items:center;gap:10px;padding:11px 14px}
+.todo>div+div{border-top:1px solid var(--n200)}
+.todo .next{background:#f5f7ff;color:var(--n900);font-weight:500}
+.todo .dot{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;border:1px solid var(--brand);background:#fff}
+.todo .dot.done{background:var(--brand)}
+.todo .tag{padding:2px 8px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;line-height:16px}
+.ph{height:22px;border-radius:999px;background:var(--n100)}
+.mchip{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:500}
 
 /* ---------- PRICING ---------- */
 .pcheck{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;white-space:nowrap}
@@ -300,7 +307,7 @@ section.pad{padding:112px 0}
 .q .tg .minus,.q.open .tg .plus{display:none}
 
 /* ---------- CTA ---------- */
-.cta{position:relative;height:734px;overflow:hidden;background:linear-gradient(to bottom,#fff,#eef2ff);padding-top:112px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.cta{position:relative;height:722px;overflow:hidden;background:linear-gradient(to bottom,#fff,#eef2ff);padding-top:112px;display:flex;flex-direction:column;align-items:center;gap:22px}
 .cta-card{background:#fff;border:1px solid var(--n200);border-radius:20px;box-shadow:0 2px 6px #0f17330d,0 24px 56px -12px #0f173324;padding:16px 18px;width:320px;display:flex;flex-direction:column}
 .stat{flex:1;background:var(--n50);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .lrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--n200)}
@@ -344,10 +351,10 @@ section.pad{padding:112px 0}
       </a>
       <h1><span class="w rv" style="--d:120">One</span> <span class="w rv" style="--d:170">HR</span> <span class="w rv" style="--d:220">portal</span> <span class="w rv" style="--d:270">for</span> <span class="w grad" style="--d:320">every</span><br><span class="w grad" style="--d:400">company and campus</span> <span class="w rv" style="--d:480">you run.</span></h1>
       <p class="lede rv" style="--d:560">Hire faster, approve leave in a click and keep TEQSA staff ratios in check with Formee AI doing the busywork and your team making the calls.</p>
-      <form class="addr rv" id="heroSignin" style="--d:680" novalidate>
-        <label for="heroOrg">hr.formee.com/</label><input id="heroOrg" placeholder="your-organisation" aria-label="Your organisation address" autocomplete="off" autocapitalize="none" spellcheck="false">
-        <button class="btn btn-p">Sign in <span data-ic="172583c2037c6497.svg" data-s="16" data-g="25% 20.83% 25% 20.83%" data-b="-12.5% -10.71%"></span></button>
-      </form>
+      <div class="ctas rv" style="--d:680">
+        <a href="#get-started" class="btn btn-p">Get started <span data-ic="172583c2037c6497.svg" data-s="16" data-g="25% 20.84% 25% 20.83%" data-b="-12.5% -10.71%"></span></a>
+        <a href="#faq-contact" class="btn btn-o">Book a demo</a>
+      </div>
     </div>
 
     <div class="abs" style="left:220px;top:686px;width:1000px;height:360px"><div class="abs" style="inset:-33.33% -12%"><img src="assets/7f8d3e917052fe5e.svg" alt="" style="width:100%;height:100%"></div></div>
@@ -406,7 +413,7 @@ section.pad{padding:112px 0}
       </div>
       <div class="row" style="gap:24px">
         <a href="#" data-toast="Sign in isn’t part of this prototype." class="m" style="font-size:15px">Sign in</a>
-        <a href="#get-started" class="btn btn-p" style="height:38px;padding:0 18px;font-size:15px;letter-spacing:-.15px">Sign up</a>
+        <a href="#get-started" class="btn btn-p" style="height:38px;padding:0 18px;font-size:15px;letter-spacing:-.15px">Get started</a>
       </div>
     </nav>
 
@@ -830,8 +837,8 @@ section.pad{padding:112px 0}
         <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>A careers site for each company</div>
         <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>Formee AI — matching, summaries and drafting</div>
         <div class="pcheck"><span class="d"><span data-ic="d77c33fc53805c32.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-25.79% -17.73%"></span></span>Two-step sign-in and audit log</div>
-        <a href="#get-started" class="btn btn-p" style="height:48px;font-size:15px;width:100%">Start free trial</a>
-        <p class="muted" style="font-size:13px;text-align:center">14-day free trial · No card needed</p>
+        <a href="#get-started" class="btn btn-p" style="height:48px;font-size:15px;width:100%">Get started</a>
+        <p class="muted" style="font-size:13px;text-align:center">Every module included · Three-step setup</p>
       </div>
     </div>
   </div>
@@ -839,7 +846,7 @@ section.pad{padding:112px 0}
 
 <!-- ================= GET STARTED ================= -->
 <section class="pad" id="get-started">
-  <div class="wrap row" style="justify-content:space-between;align-items:flex-start">
+  <div class="wrap row" style="justify-content:space-between;align-items:center">
     <div class="col" style="gap:40px;width:460px">
       <span class="label">Get started</span>
       <h2 class="h2 nw">Your own portal<br><span class="g">in three simple steps.</span></h2>
@@ -850,23 +857,24 @@ section.pad{padding:112px 0}
       </div>
     </div>
     <div style="padding:12px;border-radius:34px;background:linear-gradient(125.45deg,#a8b8ff 0%,#dce4ff 71.43%)">
-      <form id="setup" class="col" style="width:480px;gap:14px;background:#fff;border-radius:26px;padding:40px 44px">
-        <div class="col" style="gap:6px;align-items:center;text-align:center"><p class="m" style="font-size:24px;letter-spacing:-.48px">Set up your workspace</p><p class="muted" style="font-size:14px">Tell us about your organisation.</p></div>
-        <label class="fl" for="orgname">Organisation name</label>
-        <div class="inp"><input id="orgname" value="Northwind Group" autocomplete="off"></div>
-        <label class="fl" for="slug">Your portal address</label>
-        <div class="inp"><span>hr.formee.com/</span><input id="slug" value="northwind" autocomplete="off"><span class="row" id="avail" style="gap:4px"><span data-ic="09f0d2f104cc6959.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span><span class="m" style="font-size:12px;color:#16a34a">Available</span></span></div>
-        <p class="fl">How many staff do you have?</p>
-        <div class="row" style="gap:6px" id="sizes"><button type="button" class="sz">1–50</button><button type="button" class="sz on">51–250</button><button type="button" class="sz">251–1,000</button><button type="button" class="sz">1,000+</button></div>
-        <p class="fl">More than one company?</p>
-        <div class="col" style="gap:14px" id="opts">
-          <button type="button" class="opt"><img src="assets/a2576a0bb4781762.svg" alt="" width="16" height="16"><div class="col nw" style="gap:2px"><span class="m" style="font-size:14px">One company</span><span class="muted" style="font-size:12px">Set up a single organisation</span></div></button>
-          <button type="button" class="opt on"><img src="assets/5bd4e1a4820faf43.svg" alt="" width="16" height="16"><div class="col nw" style="gap:2px"><span class="m" style="font-size:14px">A group of companies</span><span class="muted" style="font-size:12px">Add each company after setup</span></div></button>
+      <div class="ws">
+        <p class="m" style="font-size:17px;line-height:24px">Your workspace, ready</p>
+        <div class="mini">
+          <div class="bar"><img src="assets/a0aaac5950016242.svg" alt="" width="34" height="8"><span class="url"><span data-ic="c19d1ea77ec07576.svg" data-s="10" data-g="12.5% 16.66% 12.5% 16.67%" data-b="-13.33% -15%"></span>hr.formee.com/your-organisation</span></div>
+          <div class="body">
+            <div class="row" style="gap:12px"><span class="logo"><span data-ic="fc923a5a8a0ea3ed.svg" data-s="18" data-g="12.5%" data-b="-6.67%"></span></span><div class="col" style="gap:2px"><p class="m" style="font-size:15px;line-height:22px">Welcome</p><p class="muted" style="font-size:13px;line-height:18px">Your workspace is ready</p></div></div>
+            <div class="col" style="gap:8px"><div class="row m" style="justify-content:space-between;font-size:13px;line-height:18px"><span class="muted">Setup</span><span style="color:var(--brand)">2 of 3 done</span></div><div class="prog"><i></i></div></div>
+            <div class="todo">
+              <div><span class="dot done"><span data-ic="dd8b8df9bb1a9ded.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-29.75% -20.45%"></span></span>Choose your portal address</div>
+              <div><span class="dot done"><span data-ic="dd8b8df9bb1a9ded.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-29.75% -20.45%"></span></span>Add branding and companies</div>
+              <div class="next"><span class="dot"></span><span style="flex:1">Invite your HR team and staff</span><span class="tag">Next</span></div>
+            </div>
+            <div class="row nw" style="justify-content:space-between"><div class="row" style="gap:6px"><span class="ph" style="width:56px"></span><span class="ph" style="width:40px"></span><span class="mchip" style="border:1px dashed var(--n200);color:var(--n600)"><span data-ic="260aaa48c9e7ec7c.svg" data-s="11" data-g="20.84% 20.83% 20.83% 20.84%" data-b="-15.58%"></span>Add company</span></div><span class="mchip" style="background:var(--brand-l);color:var(--brand)"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span>Formee AI ready</span></div>
+          </div>
         </div>
-        <div style="height:6px"></div>
-        <div class="row" style="justify-content:center"><button class="btn btn-p" style="height:44px;padding:0 22px;font-size:15px;color:#f0f0fe">Sign in</button></div>
-        <p class="muted" style="font-size:12px;text-align:center">Creating the workspace starts your 14-day free trial. No card needed.</p>
-      </form>
+        <a href="#" data-toast="Workspace setup isn’t part of this prototype." class="btn btn-p" style="height:48px;margin-top:2px;font-size:15px;color:#f0f0fe">Get started</a>
+        <p class="muted" style="margin-top:2px;font-size:12px;line-height:16px;text-align:center">Set up your workspace in three steps</p>
+      </div>
     </div>
   </div>
 </section>
@@ -879,27 +887,31 @@ section.pad{padding:112px 0}
       <h2 class="h2">Questions, answered <span class="g">before you start.</span></h2>
       <p class="sub17">What teams usually ask before setting up Formee HR.</p>
       <div style="height:12px"></div>
+      <div id="faq-contact" class="col" style="gap:16px;padding:24px;border-radius:20px;background:var(--n50);border:1px solid var(--n200)">
+        <div class="col" style="gap:6px"><p class="m" style="font-size:17px;line-height:24px">Still have a question?</p><p class="sub15" style="letter-spacing:0">Book a demo and we’ll walk you through setup for your organisation.</p></div>
+        <a href="#" data-toast="Demo booking isn’t part of this prototype." class="btn btn-p" style="height:44px;padding:0 18px;font-size:15px;line-height:22px;align-self:flex-start">Book a demo</a>
+      </div>
     </div>
     <div class="col" style="flex:1" id="faqlist">
       <div class="q open"><button>
         <span style="flex:1">Can we run more than one company?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
         <div class="ans"><div><p>Yes. Set up a group once, then add each company. Companies inherit the group’s settings and can override what they need, and each gets its own careers site.</p></div></div></div>
       <div class="q"><button><span style="flex:1">How much does it cost?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>One price per employee per month, with every module included. Start with a 14-day free trial — no card needed.</p></div></div></div>
+        <div class="ans"><div><p>One price per employee per month, with every module included — no add-ons to unlock.</p></div></div></div>
       <div class="q"><button><span style="flex:1">Do candidates need an account to apply?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>No. Candidates apply straight from your careers site with their CV and a short application form.</p></div></div></div>
+        <div class="ans"><div><p>No. Candidates apply from your careers site with a short form, and can upload their resume to fill in the key fields.</p></div></div></div>
       <div class="q"><button><span style="flex:1">Can staff use the portal too?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>Yes. Every member of staff gets a portal invite to finish their own onboarding, request leave, clock in and out, and upload documents.</p></div></div></div>
-      <div class="q"><button><span style="flex:1">Do I need a card for the free trial?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>No. Creating your workspace starts a 14-day free trial, and no card is needed.</p></div></div></div>
+        <div class="ans"><div><p>Yes. Each person gets an invite to create their account, then finishes onboarding, sees their own records and clocks in and out from the staff portal.</p></div></div></div>
+      <div class="q"><button><span style="flex:1">How long does setup take?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
+        <div class="ans"><div><p>Three steps: choose your portal address, add your branding and companies, then invite your team.</p></div></div></div>
       <div class="q"><button><span style="flex:1">How does Formee AI use our data?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>Formee AI answers from your organisation’s own records and shows the sources it used. Your data stays in your organisation’s own database.</p></div></div></div>
+        <div class="ans"><div><p>Formee AI is off until an admin turns it on in Settings › AI assistant. It only appears for people whose role can open that page, and its answers show the records they came from.</p></div></div></div>
       <div class="q"><button><span style="flex:1">Is our data kept apart from other organisations?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>Yes. Every organisation has its own address, its own database and its own sign-in — nothing is shared between organisations.</p></div></div></div>
+        <div class="ans"><div><p>Yes. Every organisation has its own address, its own database and its own sign-in. Nothing is shared between them.</p></div></div></div>
       <div class="q"><button><span style="flex:1">Can we control who sees what?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>Yes. Roles and permissions set view and edit rights for each module, and every change is recorded in the audit log.</p></div></div></div>
+        <div class="ans"><div><p>Yes. Roles set view and edit rights for each module, sign-in can require an authenticator app, and an audit log records every change.</p></div></div></div>
       <div class="q"><button><span style="flex:1">Can we use our own branding?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
-        <div class="ans"><div><p>Yes. Set your logo, colour and portal name — and set them per company if you run a group.</p></div></div></div>
+        <div class="ans"><div><p>Yes. Add your logo, colour and portal name — and in a group, set them for each company.</p></div></div></div>
       <div class="q"><button><span style="flex:1">Who helps us get set up?</span><span class="tg"><span class="minus" data-ic="a59f9892facc146e.svg" data-s="16" data-g="50% 20.84% 50% 20.83%" data-b="-1px -10.71%"></span><span class="plus" data-ic="f9d6918be7b9c6a2.svg" data-s="16" data-g="20.83% 20.84% 20.84% 20.83%" data-b="-10.71%"></span></span></button>
         <div class="ans"><div><p>Book a demo and we’ll walk you through setup for your organisation, then invite your team when you’re ready.</p></div></div></div>
     </div>
@@ -911,12 +923,10 @@ section.pad{padding:112px 0}
   <img class="abs" src="assets/8867fc295ff33e1f.svg" alt="" style="left:calc(50% - 550px);top:430px;width:1100px;height:560px">
   <h2 class="rel nw" style="font-size:64px;line-height:68px;letter-spacing:-2.24px;font-weight:400;text-align:center">Claim your portal address<br><span style="color:var(--n500)">before someone else does.</span></h2>
   <p class="rel nw muted" style="font-size:18px;line-height:28px;text-align:center">Create your organisation, add your companies and campuses,<br>then invite your HR team and staff.</p>
-  <form class="rel row js-claim" style="gap:8px;padding-top:10px">
-    <label class="row" style="width:466px;height:54px;padding:0 20px;border-radius:999px;background:#fff;border:1px solid var(--n200);box-shadow:0 4px 12px #0f17330f;font-size:15px">
-      <span class="muted">hr.formee.com/</span><input placeholder="your-organisation" style="flex:1;color:var(--n900)" aria-label="Your organisation address">
-    </label>
-    <button class="btn btn-p" style="height:54px;padding:0 24px;font-size:15px">Start free trial</button>
-  </form>
+  <div class="rel ctas">
+    <a href="#get-started" class="btn btn-p" style="width:149px">Get started</a>
+    <a href="#faq-contact" class="btn btn-o">Book a demo</a>
+  </div>
   <div class="rel" style="width:1080px;height:300px;flex-shrink:0">
     <div class="abs row" style="left:14px;top:28.55px;width:346.261px;height:299.981px;justify-content:center">
       <div class="cta-card" style="transform:rotate(-6deg)">
@@ -962,18 +972,11 @@ section.pad{padding:112px 0}
       <div class="col" style="gap:22px;width:380px">
         <a href="#top" class="row" style="gap:9px"><span class="rel" style="width:32.941px;height:32px"><span class="abs" style="inset:-0.7% -0.67% -0.7% -0.68%"><img src="assets/8babb09745b9e3ac.svg" alt="" style="width:100%;height:100%"></span></span><span class="m" style="font-size:16px">Formee HR</span></a>
         <p style="width:340px;font-size:15px;line-height:23px;color:var(--n450)">The HR portal your people team runs on — with a secure space of its own for every organisation.</p>
-        <form class="col js-claim" style="gap:10px">
-          <p class="m" style="font-size:13px;color:var(--n300)">Sign in to your organisation</p>
-          <label class="row" style="width:340px;height:44px;padding:4px 4px 4px 16px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff24;font-size:14px">
-            <span style="color:var(--n450)">hr.formee.com/</span><input placeholder="your-organisation" style="flex:1;min-width:0;color:#fff" aria-label="Your organisation address">
-            <button class="row" style="width:36px;height:36px;border-radius:999px;background:var(--brand);justify-content:center" aria-label="Go"><span data-ic="daf77bc664167092.svg" data-s="16" data-g="20.83% 20.83% 20.84% 20.83%" data-b="-11.79%"></span></button>
-          </label>
-        </form>
       </div>
       <div class="row" style="gap:64px;align-items:flex-start">
         <div class="fcol"><p class="h">PRODUCT</p><a href="#modules">Recruitment</a><a href="#modules">Staff records</a><a href="#modules">Approvals</a><a href="#modules">Time &amp; attendance</a><a href="#ai">Formee AI</a></div>
-        <div class="fcol"><p class="h">ORGANISATIONS</p><a href="#organisations">How it works</a><a href="#organisations">Groups &amp; campuses</a><a href="#get-started">Get started</a><a href="#get-started">Start free trial</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
-        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">Contact</a></div>
+        <div class="fcol"><p class="h">ORGANISATIONS</p><a href="#organisations">How it works</a><a href="#organisations">Groups &amp; campuses</a><a href="#get-started">Get started</a><a href="#faq-contact">Book a demo</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
+        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#faq-contact">Contact</a></div>
       </div>
     </div>
     <div class="col" style="gap:40px">
@@ -1008,11 +1011,6 @@ function icons(root){
 const toastEl=document.getElementById('toast');let tt;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2400)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}});
-
-/* ---------- hero sign-in ---------- */
-document.getElementById('heroSignin').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('heroOrg'),v=i.value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
-  if(!v){i.focus();toast('Enter your organisation address to sign in.');return}
-  i.value=v;toast(`Would open hr.formee.com/${v} to sign in (prototype).`)});
 
 /* ---------- Modules explorer ---------- */
 const S=(f,g,b)=>({f,g,b});
@@ -1128,19 +1126,6 @@ document.getElementById('decide').addEventListener('click',e=>{const b=e.target.
 
 /* ---------- Org list ---------- */
 document.getElementById('orglist').addEventListener('click',e=>{const b=e.target.closest('.orgrow');if(!b)return;document.querySelectorAll('.orgrow').forEach(x=>x.classList.toggle('on',x==b))});
-
-/* ---------- Setup form ---------- */
-const orgname=document.getElementById('orgname'),slug=document.getElementById('slug'),avail=document.getElementById('avail');
-let slugEdited=false;
-orgname.addEventListener('input',()=>{if(!slugEdited){slug.value=orgname.value.toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9-]/g,'');checkSlug()}});
-slug.addEventListener('input',()=>{slugEdited=true;slug.value=slug.value.toLowerCase().replace(/[^a-z0-9-]/g,'');checkSlug()});
-function checkSlug(){avail.style.visibility=slug.value.length>=2?'visible':'hidden'}
-document.getElementById('sizes').addEventListener('click',e=>{const b=e.target.closest('.sz');if(b)document.querySelectorAll('.sz').forEach(x=>x.classList.toggle('on',x==b))});
-document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
-  document.querySelectorAll('.opt').forEach(x=>{const on=x==b;x.classList.toggle('on',on);x.querySelector('img').src='assets/'+(on?'5bd4e1a4820faf43.svg':'a2576a0bb4781762.svg')})});
-document.getElementById('setup').addEventListener('submit',e=>{e.preventDefault();toast(`Workspace hr.formee.com/${slug.value||'your-organisation'} would be created (prototype).`)});
-document.querySelectorAll('.js-claim').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const v=f.querySelector('input').value.trim();
-  if(v){slug.value=v.toLowerCase().replace(/[^a-z0-9-]/g,'');slugEdited=true;checkSlug()}document.getElementById('get-started').scrollIntoView({behavior:'smooth'})}));
 
 /* ---------- FAQ accordion ---------- */
 document.getElementById('faqlist').addEventListener('click',e=>{const b=e.target.closest('.q>button');if(!b)return;const q=b.parentElement,open=q.classList.contains('open');
