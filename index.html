@@ -198,10 +198,9 @@ section.pad{padding:112px 0}
 .sw-k{position:absolute;left:36px;top:36px;display:flex;gap:8px;align-items:center;font-size:13px;line-height:18px;font-weight:500;color:var(--n600)}
 .sw-t{position:absolute;left:36px;top:70px;width:420px;font-size:22px;line-height:28px;letter-spacing:-.22px;font-weight:500}
 .sw-d{position:absolute;left:36px;top:106px;width:440px;font-size:15px;line-height:22px;color:var(--n600)}
-.sw-ui{position:absolute;left:50%;width:380px;translate:-50% 0;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden;box-shadow:0 1px 3px #0f17290a,0 16px 40px -8px #0f172914;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
-.sw:hover .sw-ui{translate:-50% -8px}
+.sw-ui{position:absolute;left:50%;width:380px;translate:-50% 0;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden;box-shadow:0 1px 3px #0f17290a,0 16px 40px -8px #0f172914}
 .sw-p{display:flex;gap:10px;align-items:center;width:100%}
-.sw-p img{width:32px;height:32px;border-radius:999px;flex-shrink:0}
+.sw-p>img{width:32px;height:32px;border-radius:999px;flex-shrink:0}
 .sw-n{display:flex;flex-direction:column;flex:1;min-width:0;white-space:nowrap}
 .sw-n b{font-size:14px;line-height:20px;font-weight:500}.sw-n span{font-size:12px;line-height:16px;color:var(--n600)}
 .st{font-size:11px;line-height:16px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -209,24 +208,28 @@ section.pad{padding:112px 0}
 .sw-box{background:var(--n50);border-radius:12px;padding:10px 12px;width:100%}
 .route{display:flex;gap:6px;align-items:center}
 .route .s{display:flex;gap:5px;align-items:center;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
-.route .dot{width:16px;height:16px;border-radius:999px;background:var(--brand);display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.route .s.done .dot{transform:scale(1)}
+.route .dot{width:16px;height:16px;border-radius:999px;background:var(--brand);display:flex;align-items:center;justify-content:center}
 .sw-tabs{display:flex;gap:6px}
-.sw-tabs button{font-size:12px;line-height:16px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--n50);border:1px solid var(--n200);color:var(--n600);cursor:pointer}
-.sw-tabs button.on{background:var(--n900);border-color:var(--n900);color:#fff}
+.sw-tabs span{font-size:12px;line-height:16px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--n50);border:1px solid var(--n200);color:var(--n600)}
+.sw-tabs span.on{background:var(--n900);border-color:var(--n900);color:#fff}
 .sw-list{display:flex;flex-direction:column;gap:12px}
-.sw-list.fade-in{animation:swin .3s ease}
-@keyframes swin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .rq{display:flex;gap:8px;align-items:center;font-size:13px;line-height:18px;white-space:nowrap}
 .ratio{display:flex;gap:10px;align-items:center;padding:9px 0}
 .ratio+.ratio{border-top:1px solid var(--n200)}
 .ratio .v{font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.sw-ui,.route .dot{transition:none}.sw:hover .sw-ui{translate:-50% 0}.sw-list.fade-in{animation:none}}.ui-card{position:absolute;left:32px;top:166px;width:280px;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;box-shadow:0 1px 3px #0f17290d,0 16px 40px -8px #0f172914}
-.ask{display:flex;align-items:center;justify-content:space-between;width:320px;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;transition:box-shadow .15s,transform .15s;text-align:left}
-.ask:hover{box-shadow:0 6px 16px -6px #0f172926;transform:translateX(2px)}
+/* Card visuals: not clickable; the artwork lifts slightly while its card is hovered */
+.viz,.ask{pointer-events:none}
+.viz,.lift>*{translate:var(--x,0) 0;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.sw-ui{--x:-50%}
+.sw:hover .viz,.bento:hover .viz,.lift:hover>*{translate:var(--x,0) -8px}
+.bento:hover .viz.back{translate:0 -3px}
+.lift{cursor:default}
+.lift>*{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.viz,.lift>*{transition:none;translate:var(--x,0) 0!important}}
+.ui-card{position:absolute;left:32px;top:166px;width:280px;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;box-shadow:0 1px 3px #0f17290d,0 16px 40px -8px #0f172914}
+.ask{display:flex;align-items:center;justify-content:space-between;width:320px;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px}
 .bubble-u{background:var(--n100);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14px;line-height:20px}
 .ai-dot{width:26px;height:26px;border-radius:999px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.msg-in{animation:msgin .35s ease both}
 @keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- MODULES ---------- */
@@ -493,9 +496,9 @@ section.pad{padding:112px 0}
         <span class="sw-k"><span data-ic="17a6477948ae7859.svg" data-s="16" data-g="12.5%" data-b="-7.5%"></span>Approvals</span>
         <p class="sw-t">Every request follows a route.</p>
         <p class="sw-d">Reminders and escalation keep leave, overtime and payments moving — nothing waits in an inbox.</p>
-        <div class="sw-ui" style="top:180px;height:193px">
-          <div class="sw-p"><img src="assets/50dd759135a1b7fd.png" alt=""><div class="sw-n"><b>Priya R.</b><span>Annual leave · 22–24 Dec</span></div><span class="st ok" id="routeSt">Approved</span></div>
-          <div class="sw-box route" id="route">
+        <div class="sw-ui viz" style="top:180px;height:193px">
+          <div class="sw-p"><img src="assets/50dd759135a1b7fd.png" alt=""><div class="sw-n"><b>Priya R.</b><span>Annual leave · 22–24 Dec</span></div><span class="st ok">Approved</span></div>
+          <div class="sw-box route">
             <span class="s done"><span class="dot"><span data-ic="9dbf8413ef67e5b4.svg" data-s="9" data-g="25% 16.67% 29.17% 16.67%" data-b="-36.36% -25%"></span></span>Submitted</span><span data-ic="79bb1c3afbaebf23.svg" data-s="12" data-g="25% 37.5% 25% 37.5%" data-b="-16.67% -33.33%"></span>
             <span class="s done"><span class="dot"><span data-ic="9dbf8413ef67e5b4.svg" data-s="9" data-g="25% 16.67% 29.17% 16.67%" data-b="-36.36% -25%"></span></span>Manager</span><span data-ic="79bb1c3afbaebf23.svg" data-s="12" data-g="25% 37.5% 25% 37.5%" data-b="-16.67% -33.33%"></span>
             <span class="s done"><span class="dot"><span data-ic="9dbf8413ef67e5b4.svg" data-s="9" data-g="25% 16.67% 29.17% 16.67%" data-b="-36.36% -25%"></span></span>HR</span>
@@ -506,9 +509,9 @@ section.pad{padding:112px 0}
         <span class="sw-k"><span data-ic="fc3d2725bb221891.svg" data-s="16" data-g="16.67% 8.34% 12.5% 8.33%" data-b="-7.94% -6.75%"></span>Staff records</span>
         <p class="sw-t">One record per person.</p>
         <p class="sw-d">From incoming to past, every detail lives in one place — no copying between spreadsheets.</p>
-        <div class="sw-ui" style="top:172px;height:182px">
-          <div class="sw-tabs" id="swTabs" role="tablist"><button type="button" data-k="in" role="tab">Incoming</button><button type="button" data-k="cur" class="on" role="tab">Current</button><button type="button" data-k="past" role="tab">Past</button></div>
-          <div class="sw-list" id="swList">
+        <div class="sw-ui viz" style="top:172px;height:182px">
+          <div class="sw-tabs"><span>Incoming</span><span class="on">Current</span><span>Past</span></div>
+          <div class="sw-list">
             <div class="sw-p"><img src="assets/50ade5a4ec79ef06.png" alt=""><div class="sw-n"><b>Liam Chen</b><span>Lecturer · Academic</span></div><span class="st ok">Current</span></div>
             <div class="sw-p"><img src="assets/f7de63e3589c94b2.png" alt=""><div class="sw-n"><b>Mia Patel</b><span>Student Services · Part-time</span></div><span class="st ok">Current</span></div>
           </div>
@@ -518,7 +521,7 @@ section.pad{padding:112px 0}
         <span class="sw-k"><span data-ic="c3ca1e42c2567f7f.svg" data-s="16" data-g="12.5% 12.5% 16.67% 12.5%" data-b="-7.94% -7.5%"></span>Recruitment</span>
         <p class="sw-t">Know who fits at a glance.</p>
         <p class="sw-d">Every applicant gets a match score with its reasons, before you open a CV.</p>
-        <div class="sw-ui" style="top:176px;height:195px">
+        <div class="sw-ui viz" style="top:176px;height:195px">
           <div class="sw-p"><img src="assets/ad0eecc86f481bbb.png" alt=""><div class="sw-n"><b>Sophia Wilson</b><span>Lecturer applicant</span></div><span class="chip" style="gap:4px;background:var(--brand-l);padding:3px 8px"><span data-ic="d2f74fad1f5645a1.svg" data-s="10" data-g="12.5% 18.75% 25% 18.75%" data-b="-16%"></span><span class="m" style="font-size:12px;line-height:16px;color:var(--brand)">92% match</span></span></div>
           <div class="sw-box col" style="gap:8px">
             <span class="rq"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span>Early Childhood degree</span>
@@ -530,7 +533,7 @@ section.pad{padding:112px 0}
         <span class="sw-k"><span data-ic="8b3861b0a4354200.svg" data-s="16" data-g="20.83% 20.84% 16.67% 20.83%" data-b="-9% -9.64%"></span>Staff ratio</span>
         <p class="sw-t">Staff ratios, always ready.</p>
         <p class="sw-d">TEQSA ratios by discipline and campus in one report — ready for every submission.</p>
-        <div class="sw-ui" style="top:162px;height:209px;padding:8px 18px;gap:0">
+        <div class="sw-ui viz" style="top:162px;height:209px;padding:8px 18px;gap:0">
           <div class="ratio"><div class="sw-n"><b>Business</b><span>Sydney</span></div><span class="v">1 : 24</span><span class="st ok">OK</span></div>
           <div class="ratio"><div class="sw-n"><b>IT</b><span>Brisbane</span></div><span class="v">1 : 31</span><span class="st rv">Review</span></div>
           <div class="ratio"><div class="sw-n"><b>Nursing</b><span>Melbourne</span></div><span class="v">1 : 18</span><span class="st ok">OK</span></div>
@@ -551,7 +554,7 @@ section.pad{padding:112px 0}
         <!-- Post a job -->
         <div class="bento" style="width:624px;height:420px;background:linear-gradient(138.09deg,#f5f5f5 0%,#e8e8e8 71.43%)">
           <div class="feat-copy"><p class="ttl">Publish jobs in minutes</p><p class="sub17">Five quick steps, then live on your own careers site.</p></div>
-          <div class="phone" style="left:330px;top:121px;width:250px;height:460px">
+          <div class="phone viz back" style="left:330px;top:121px;width:250px;height:460px">
             <div class="sb"><span class="t">9:41</span><span class="isl"></span><span class="d">●●●</span></div>
             <p style="font-size:22px;letter-spacing:-.44px">New job</p>
             <p class="muted" style="font-size:12px">Role</p>
@@ -561,7 +564,7 @@ section.pad{padding:112px 0}
             <div class="req"><span data-ic="d0ace693e4486390.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span>3+ years teaching</div>
             <div class="req"><span data-ic="d0ace693e4486390.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-21.82% -15%"></span>Working with Children Check</div>
           </div>
-          <div class="abs soft col" style="left:80px;top:212px;width:270px;border-radius:16px;padding:6px 16px">
+          <div class="abs soft col viz" style="left:80px;top:212px;width:270px;border-radius:16px;padding:6px 16px">
             <div class="drow"><span data-ic="f6f0c3e9ee710b09.svg" data-s="17" data-g="8.33% 16.67% 8.33% 16.66%" data-b="-6.35% -7.94%"></span><div class="col nw" style="flex:1;gap:2px"><span style="font-size:13px">Melbourne campus</span><span class="muted" style="font-size:11px">Early Childhood Education</span></div><span class="muted" style="font-size:16px">›</span></div>
             <div class="drow"><span data-ic="4185b12f9dfcc713.svg" data-s="17" data-g="16.67% 12.5% 8.33% 12.5%" data-b="-7.06%"></span><div class="col nw" style="flex:1;gap:2px"><span style="font-size:13px">Start date</span><span class="muted" style="font-size:11px">Monday, 12 Jan</span></div><span class="muted" style="font-size:16px">›</span></div>
             <div class="drow"><span data-ic="93e3e9e9f0096864.svg" data-s="17" data-g="12.5%" data-b="-7.06%"></span><div class="col nw" style="flex:1;gap:2px"><span style="font-size:13px">Closes in 5 days</span><span class="muted" style="font-size:11px">Applications close on 19 Dec</span></div><span class="muted" style="font-size:16px">›</span></div>
@@ -570,8 +573,8 @@ section.pad{padding:112px 0}
         <!-- Hire talent -->
         <div class="bento" style="width:432px;height:420px;background:linear-gradient(127.65deg,#f6f1ff 0%,#e4d9ff 71.43%)">
           <div class="feat-copy"><p class="ttl">Know who fits before you open the CV</p><p class="sub15">Every applicant gets a match score — with the reasons.</p></div>
-          <div class="abs row" style="left:80px;top:115.21px;width:287.927px;height:321.971px;justify-content:center"><div style="transform:rotate(-8deg);width:250px;height:290px;border-radius:20px;background:#d9ccf7"></div></div>
-          <div class="abs row" style="left:64.64px;top:140px;width:304.297px;height:314.296px;justify-content:center">
+          <div class="abs row viz back" style="left:80px;top:115.21px;width:287.927px;height:321.971px;justify-content:center"><div style="transform:rotate(-8deg);width:250px;height:290px;border-radius:20px;background:#d9ccf7"></div></div>
+          <div class="abs row viz" style="left:64.64px;top:140px;width:304.297px;height:314.296px;justify-content:center">
             <div class="soft col" style="transform:rotate(5deg);width:280px;border-radius:18px;padding:14px;gap:10px">
               <div class="row" style="gap:10px">
                 <img src="assets/c197c1b6e5350a36.png" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover">
@@ -579,7 +582,7 @@ section.pad{padding:112px 0}
               </div>
               <div class="row" style="gap:4px"><img src="assets/d822a084031fb524.png" alt="" style="width:124px;height:120px;border-radius:8px;object-fit:cover"><img src="assets/d822a084031fb524.png" alt="" style="width:124px;height:120px;border-radius:8px;object-fit:cover"></div>
               <p style="font-size:13px;line-height:19px;width:250px">“I can start in January and have taught for six years.”</p>
-              <button class="btn" data-toast="Interview invite sent to Sophia (prototype)." style="background:var(--n900);color:#fff;height:34px;padding:0 20px;font-size:12px;align-self:flex-start">Invite to interview</button>
+              <span class="btn" style="background:var(--n900);color:#fff;height:34px;padding:0 20px;font-size:12px;align-self:flex-start">Invite to interview</span>
             </div>
           </div>
         </div>
@@ -588,14 +591,14 @@ section.pad{padding:112px 0}
         <!-- Approvals -->
         <div class="bento" style="width:432px;height:420px;background:linear-gradient(127.65deg,#eaf8f1 0%,#c8ebd9 71.43%)">
           <div class="feat-copy"><p class="ttl">Approve in one click</p><p class="sub15">Leave, overtime, trips and payments in one queue.</p></div>
-          <div class="phone" style="left:91px;top:130px;width:250px;height:420px">
+          <div class="phone viz back" style="left:91px;top:130px;width:250px;height:420px">
             <div class="sb"><span class="t">9:41</span><span class="isl"></span><span class="d">●●●</span></div>
             <p style="font-size:22px;letter-spacing:-.44px">Requests</p>
             <div class="row" style="gap:6px;font-size:11px"><span style="background:var(--n100);border-radius:999px;padding:5px 10px">Pending</span><span class="muted" style="padding:5px 10px">Done</span><span class="muted" style="padding:5px 10px">All</span></div>
             <div class="row" style="gap:8px;padding:6px 0"><img src="assets/3f035f35146e70f0.png" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover"><div class="col nw" style="gap:1px"><span class="m" style="font-size:12px">Priya R.</span><span class="muted" style="font-size:10px">Leave · 22–24 Dec</span></div></div>
             <div class="row" style="gap:8px;padding:6px 0"><img src="assets/d822a084031fb524.png" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover"><div class="col nw" style="gap:1px"><span class="m" style="font-size:12px">Meera J.</span><span class="muted" style="font-size:10px">Reimbursement · $86.40</span></div></div>
           </div>
-          <div class="abs soft row" style="left:66px;top:268px;width:300px;height:100px;border-radius:14px;padding:12px;gap:10px">
+          <div class="abs soft row viz" style="left:66px;top:268px;width:300px;height:100px;border-radius:14px;padding:12px;gap:10px">
             <img src="assets/7d10f5bcad88fa05.png" alt="" style="width:40px;height:40px;border-radius:9px;object-fit:cover">
             <div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:14px">Liam Smith</span><span class="muted" style="font-size:12px">Overtime · Week 50 · 4.5h</span><span class="muted" style="font-size:11px">Within shift rules</span></div>
             <span class="row m" style="width:18px;height:18px;border-radius:999px;background:var(--brand);color:#fff;font-size:10px;justify-content:center">1</span>
@@ -604,13 +607,13 @@ section.pad{padding:112px 0}
         <!-- Ask Formee AI -->
         <div class="bento" style="width:624px;height:420px;background:linear-gradient(138.09deg,#f6f6f6 0%,#ededed 71.43%)">
           <div class="feat-copy" style="top:332px"><p class="ttl">Ask anything about a candidate</p><p class="sub17">Answers come from their application, with sources.</p></div>
-          <div class="phone" style="left:90px;top:-40px;width:260px;height:340px">
+          <div class="phone viz back" style="left:90px;top:-40px;width:260px;height:340px">
             <div class="sb"><span class="t">9:41</span><span class="isl"></span><span class="d">●●●</span></div>
             <img src="assets/a4a03450a7b2616f.png" alt="" style="width:228px;height:130px;border-radius:14px;object-fit:cover">
             <p style="font-size:20px;letter-spacing:-.4px">Sophia Wilson</p>
             <p style="font-family:'Instrument Serif',serif;font-style:italic;font-size:20px">Lecturer applicant</p>
           </div>
-          <div class="abs soft col" style="left:300px;top:80px;width:280px;border-radius:18px;padding:16px 18px;gap:10px">
+          <div class="abs soft col viz" style="left:300px;top:80px;width:280px;border-radius:18px;padding:16px 18px;gap:10px">
             <div class="row" style="gap:6px"><span data-ic="f51e515f9c09a6b9.svg" data-s="15" data-g="12.5% 18.75% 25% 18.75%" data-b="-9.6%"></span><span class="m" style="font-size:13px">Formee AI</span></div>
             <p style="font-size:14px;line-height:21px;width:244px">Sophia meets 5 of 6 requirements: an Early Childhood degree and six years teaching. No first-aid certificate listed.</p>
             <div class="row" style="gap:10px">
@@ -618,7 +621,7 @@ section.pad{padding:112px 0}
               <div class="col nw" style="gap:1px"><span class="m" style="font-size:12px">Sophia Wilson</span><span class="muted" style="font-size:11px">Sources: CV, application form</span></div>
             </div>
           </div>
-          <div class="abs row" style="left:418px;top:292px;gap:6px;background:#e8eeff;border-radius:999px;padding:8px 14px"><span data-ic="a92925c1cfe472a6.svg" data-s="14" data-g="25% 16.67% 29.17% 16.66%" data-b="-20.26% -13.93%"></span><span class="m nw" style="font-size:14px;color:var(--brand)">Match report ready</span></div>
+          <div class="abs row viz" style="left:418px;top:292px;gap:6px;background:#e8eeff;border-radius:999px;padding:8px 14px"><span data-ic="a92925c1cfe472a6.svg" data-s="14" data-g="25% 16.67% 29.17% 16.66%" data-b="-20.26% -13.93%"></span><span class="m nw" style="font-size:14px;color:var(--brand)">Match report ready</span></div>
         </div>
       </div>
     </div>
@@ -638,13 +641,13 @@ section.pad{padding:112px 0}
           <span class="chip" style="gap:6px;background:#fff;padding:4px 10px;align-self:flex-start"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span><span class="m" style="font-size:12px;color:var(--brand)">Chat assistant</span></span>
           <p class="m nw" style="font-size:28px;line-height:34px;letter-spacing:-.42px">Ask Formee AI</p>
           <p class="sub17">A chat assistant on every candidate and staff page. Ask in plain words — answers come from their records, with sources.</p>
-          <div class="col" style="gap:8px;padding-top:16px" id="ask-list">
-            <button class="ask" data-q="0">Summarise her interview feedback <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></button>
-            <button class="ask" data-q="1">Does she meet the requirements? <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></button>
-            <button class="ask" data-q="2">Draft an offer for approval <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></button>
+          <div class="col" style="gap:8px;padding-top:16px">
+            <span class="ask">Summarise her interview feedback <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></span>
+            <span class="ask">Does she meet the requirements? <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></span>
+            <span class="ask">Draft an offer for approval <span data-ic="452e2f44b9a4509f.svg" data-s="14" data-g="25% 20.83% 25% 20.84%" data-b="-14.29% -12.24%"></span></span>
           </div>
         </div>
-        <div class="abs col" style="left:480px;top:40px;width:560px;height:440px;background:#fff;border-radius:16px;box-shadow:0 1px 3px #0f17290d,0 20px 48px -10px #0f17291a;overflow:hidden">
+        <div class="abs col viz" style="left:480px;top:40px;width:560px;height:440px;background:#fff;border-radius:16px;box-shadow:0 1px 3px #0f17290d,0 20px 48px -10px #0f17291a;overflow:hidden">
           <div class="row" style="justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--n200)">
             <div class="row" style="gap:10px"><img src="assets/ad0eecc86f481bbb.png" alt="" width="32" height="32"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Lecturer applicant · Shortlisted</span></div></div>
             <span class="chip" style="gap:5px;background:var(--brand-l);padding:5px 10px"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span><span class="m" style="font-size:12px;color:var(--brand)">Ask Formee AI</span></span>
@@ -656,13 +659,13 @@ section.pad{padding:112px 0}
         <div class="bento" style="width:344px;height:440px;background:linear-gradient(120.39deg,#f5f5f5 0%,#e8e8e8 71.43%)">
           <p class="abs ttl" style="left:32px;top:32px;width:280px">Job ads, drafted for you</p>
           <p class="abs sub15" style="left:32px;top:68px;width:280px">From the title, department and requirements.</p>
-          <div class="ui-card" style="gap:14px">
+          <div class="ui-card viz" style="gap:14px">
             <p class="mono muted" style="font-size:10px;letter-spacing:.6px">ROLE</p>
             <div class="m" style="background:var(--n50);border:1px solid var(--n200);border-radius:10px;padding:9px 12px;font-size:13px">Lecturer – Early Childhood</div>
-            <button class="btn btn-p" id="gen-btn" style="padding:8px 14px;font-size:13px;gap:6px;align-self:flex-start"><span data-ic="447113a8de92017e.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-13.33%"></span>Generate with AI</button>
+            <span class="btn btn-p" style="padding:8px 14px;font-size:13px;gap:6px;align-self:flex-start"><span data-ic="447113a8de92017e.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-13.33%"></span>Generate with AI</span>
             <div style="height:1px;background:var(--n200)"></div>
             <div class="row" style="justify-content:space-between"><p class="mono muted" style="font-size:10px;letter-spacing:.6px">DESCRIPTION</p><span class="row" style="gap:4px"><span data-ic="d2f74fad1f5645a1.svg" data-s="10" data-g="12.5% 18.75% 25% 18.75%" data-b="-16%"></span><span class="m" style="font-size:11px;color:var(--brand)">Drafted by AI</span></span></div>
-            <p id="gen-text" style="font-size:13px;line-height:20px">Join our Early Childhood team as a Lecturer, teaching and mentoring students on our Melbourne campus.</p>
+            <p style="font-size:13px;line-height:20px">Join our Early Childhood team as a Lecturer, teaching and mentoring students on our Melbourne campus.</p>
             <div style="height:8px;width:244px;border-radius:4px;background:var(--n100)"></div>
             <div style="height:8px;width:200px;border-radius:4px;background:var(--n100)"></div>
             <div style="height:8px;width:150px;border-radius:4px;background:var(--n100)"></div>
@@ -671,7 +674,7 @@ section.pad{padding:112px 0}
         <div class="bento" style="width:344px;height:440px;background:linear-gradient(120.39deg,#f6f1ff 0%,#e4d9ff 71.43%)">
           <p class="abs ttl" style="left:32px;top:32px;width:280px">Matches that explain themselves</p>
           <p class="abs sub15" style="left:32px;top:96px;width:280px">A score, the reasons and the questions to ask.</p>
-          <div class="ui-card" style="gap:14px">
+          <div class="ui-card viz" style="gap:14px">
             <div class="row" style="gap:10px"><img src="assets/9c5171f0ae4e081c.png" alt="" width="36" height="36"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Lecturer applicant</span></div></div>
             <div class="row" style="gap:14px;background:var(--n50);border-radius:12px;padding:14px">
               <div class="rel" style="width:64px;height:64px;flex-shrink:0">
@@ -691,16 +694,16 @@ section.pad{padding:112px 0}
         <div class="bento" style="width:344px;height:440px;background:linear-gradient(120.39deg,#eaf8f1 0%,#c8ebd9 71.43%)">
           <p class="abs ttl" style="left:32px;top:32px;width:280px">Approvals at a glance</p>
           <p class="abs sub15" style="left:32px;top:68px;width:280px">Every request, explained in one line.</p>
-          <div class="ui-card" style="gap:12px">
-            <div class="row" style="justify-content:space-between"><span class="m" style="font-size:15px">Requests</span><span class="m muted" id="pend" style="background:var(--n50);border:1px solid var(--n200);border-radius:999px;padding:3px 8px;font-size:11px">3 pending</span></div>
+          <div class="ui-card viz" style="gap:12px">
+            <div class="row" style="justify-content:space-between"><span class="m" style="font-size:15px">Requests</span><span class="m muted" style="background:var(--n50);border:1px solid var(--n200);border-radius:999px;padding:3px 8px;font-size:11px">3 pending</span></div>
             <div class="row" style="gap:10px"><img src="assets/0c3714630ba520ce.png" alt="" width="36" height="36"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Liam Chen</span><span class="muted" style="font-size:12px;line-height:16px">Overtime · Week 50 · 4.5h</span></div></div>
             <div class="col" style="gap:6px;background:#f2f4fe;border-radius:12px;padding:12px">
               <span class="row" style="gap:5px"><span data-ic="0a3648766d53f0e2.svg" data-s="11" data-g="12.5% 18.75% 25% 18.75%" data-b="-14.55%"></span><span class="m" style="font-size:11px;color:var(--brand)">AI summary</span></span>
               <p style="font-size:13px;line-height:19px">Extra hours for the open-day setup. Within his monthly overtime limit.</p>
             </div>
-            <div class="row" style="gap:8px" id="decide">
-              <button class="btn btn-p" data-d="Approved" style="flex:1;padding:8px 14px;font-size:13px">Approve</button>
-              <button class="btn btn-o" data-d="Declined" style="flex:1;padding:8px 14px;font-size:13px">Decline</button>
+            <div class="row" style="gap:8px">
+              <span class="btn btn-p" style="flex:1;padding:8px 14px;font-size:13px">Approve</span>
+              <span class="btn btn-o" style="flex:1;padding:8px 14px;font-size:13px">Decline</span>
             </div>
             <div style="height:1px;background:var(--n200)"></div>
             <div class="row" style="gap:10px"><img src="assets/85d46e52f6608dff.png" alt="" width="36" height="36"><div class="col nw"><span class="m" style="font-size:14px;line-height:20px">Mia Patel</span><span class="muted" style="font-size:12px;line-height:16px">Leave · 22–23 Dec · 2 days</span></div></div>
@@ -928,8 +931,8 @@ section.pad{padding:112px 0}
     <a href="book-a-demo.html" class="btn btn-o">Book a demo</a>
   </div>
   <div class="rel" style="width:1080px;height:300px;flex-shrink:0">
-    <div class="abs row" style="left:14px;top:28.55px;width:346.261px;height:299.981px;justify-content:center">
-      <div class="cta-card" style="transform:rotate(-6deg)">
+    <div class="abs row lift" style="left:14px;top:28.55px;width:346.261px;height:299.981px;justify-content:center">
+      <div class="cta-card" style="transform:rotate(-6deg);transform-origin:50% calc(50% - 14px);padding-bottom:44px;margin-bottom:-28px">
         <p class="m" style="font-size:14px">Approvals</p>
         <div style="height:10px"></div>
         <div class="row nw" style="gap:8px"><div class="stat"><span class="muted" style="font-size:10px">To decide</span><span class="m" style="font-size:18px">04</span></div><div class="stat"><span class="muted" style="font-size:10px">This week</span><span class="m" style="font-size:18px">07</span></div><div class="stat"><span class="muted" style="font-size:10px">Out today</span><span class="m" style="font-size:18px">03</span></div></div>
@@ -938,7 +941,7 @@ section.pad{padding:112px 0}
         <div class="lrow"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:12px">Overtime</span><span class="muted" style="font-size:10px">Enrolment weekend · 6 h</span></div><span class="tag" style="padding:3px 8px;background:#eef2ff;color:#3f5bd8">1/2 approved</span></div>
       </div>
     </div>
-    <div class="abs row" style="left:733.84px;top:96px;width:340.407px;height:244.288px;justify-content:center">
+    <div class="abs row lift" style="left:733.84px;top:96px;width:340.407px;height:244.288px;justify-content:center">
       <div class="cta-card" style="transform:rotate(6deg)">
         <div class="row" style="gap:10px"><img src="assets/c197c1b6e5350a36.png" alt="" style="width:36px;height:36px;border-radius:10px;object-fit:cover"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Sophia Wilson</span><span class="muted" style="font-size:11px">Lecturer – Early Childhood</span></div><span class="m" style="background:var(--n900);color:#fff;border-radius:999px;padding:4px 9px;font-size:12px">92%</span></div>
         <div style="height:12px"></div>
@@ -951,16 +954,16 @@ section.pad{padding:112px 0}
         <span class="row" style="gap:6px;background:var(--brand-l);border-radius:8px;padding:7px 10px;align-self:flex-start"><span data-ic="0a626975578dcfe4.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-12%"></span><span class="m" style="font-size:11px;color:var(--brand)">AI summary ready</span></span>
       </div>
     </div>
-    <div class="abs cta-card" style="left:340px;top:20px;width:400px;min-height:309px;padding:18px 18px 16px">
-      <div class="row nw" style="justify-content:space-between"><span class="m" style="font-size:15px">Staff List</span><span class="row" style="gap:12px;font-size:11px" id="stafftabs"><button class="m" data-f="all">Current</button><button class="muted" data-f="Incoming">Incoming</button><button class="muted" data-f="Invite pending">Invites</button></span></div>
+    <div class="abs lift" style="left:340px;top:20px;width:400px"><div class="cta-card" style="width:400px;min-height:317px;padding:18px 18px 16px">
+      <div class="row nw" style="justify-content:space-between"><span class="m" style="font-size:15px">Staff List</span><span class="row" style="gap:12px;font-size:11px"><span class="m">Current</span><span class="muted">Incoming</span><span class="muted">Invites</span></span></div>
       <div style="height:8px"></div>
-      <div id="staffrows">
-        <div class="srow" data-s="Current"><img src="assets/a1453658477cc69c.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Lecturer</span><span class="muted" style="font-size:11px">Academic · Full-time</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#e8f7ee;color:#15803d">Current</span></div>
-        <div class="srow" data-s="Current"><img src="assets/f1b21c842a19242e.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Student Services Officer</span><span class="muted" style="font-size:11px">Student Services · Part-time</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#e8f7ee;color:#15803d">Current</span></div>
-        <div class="srow" data-s="Incoming"><img src="assets/70e0c36bf3c04920.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Learning Designer</span><span class="muted" style="font-size:11px">Academic · starts next month</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#eef2ff;color:#3f5bd8">Incoming</span></div>
-        <div class="srow" data-s="Invite pending"><img src="assets/028693622282a0bd.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">HR Coordinator</span><span class="muted" style="font-size:11px">Human Resources · invite sent</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#fef7e0;color:#8a6d0b">Invite pending</span></div>
+      <div>
+        <div class="srow"><img src="assets/a1453658477cc69c.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Lecturer</span><span class="muted" style="font-size:11px">Academic · Full-time</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#e8f7ee;color:#15803d">Current</span></div>
+        <div class="srow"><img src="assets/f1b21c842a19242e.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Student Services Officer</span><span class="muted" style="font-size:11px">Student Services · Part-time</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#e8f7ee;color:#15803d">Current</span></div>
+        <div class="srow"><img src="assets/70e0c36bf3c04920.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">Learning Designer</span><span class="muted" style="font-size:11px">Academic · starts next month</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#eef2ff;color:#3f5bd8">Incoming</span></div>
+        <div class="srow"><img src="assets/028693622282a0bd.png" alt="" width="30" height="30"><div class="col nw" style="flex:1;gap:2px"><span class="m" style="font-size:13px">HR Coordinator</span><span class="muted" style="font-size:11px">Human Resources · invite sent</span></div><span class="tag" style="font-size:11px;padding:4px 9px;background:#fef7e0;color:#8a6d0b">Invite pending</span></div>
       </div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -1073,56 +1076,16 @@ function showModule(i){
 mlist.addEventListener('click',e=>{const b=e.target.closest('.mitem');if(b)showModule(+b.dataset.i)});
 showModule(0);
 
-/* Why teams switch: staff tabs + approval route */
-(()=>{
-  const P={
-    in:[['70e0c36bf3c04920.png','Noah Kim','Learning Designer · starts 12 Jan','in','Incoming'],['028693622282a0bd.png','Grace Lee','HR Coordinator · starts 2 Feb','in','Incoming']],
-    cur:[['50ade5a4ec79ef06.png','Liam Chen','Lecturer · Academic','ok','Current'],['f7de63e3589c94b2.png','Mia Patel','Student Services · Part-time','ok','Current']],
-    past:[['a1453658477cc69c.png','Ava Brooks','Administration · left Nov','pa','Past']]
-  };
-  const tabs=document.getElementById('swTabs'),list=document.getElementById('swList');
-  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    list.innerHTML=P[b.dataset.k].map(r=>`<div class="sw-p"><img src="assets/${r[0]}" alt=""><div class="sw-n"><b>${r[1]}</b><span>${r[2]}</span></div><span class="st ${r[3]}">${r[4]}</span></div>`).join('');
-    list.classList.remove('fade-in');void list.offsetWidth;list.classList.add('fade-in')});
-  const route=document.getElementById('route'),st=document.getElementById('routeSt');
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
-  const steps=[...route.querySelectorAll('.s')];
-  const play=()=>{steps.forEach(s=>s.classList.remove('done'));st.className='st in';st.textContent='Pending';
-    steps.forEach((s,i)=>setTimeout(()=>{s.classList.add('done');if(i==steps.length-1){st.className='st ok';st.textContent='Approved'}},400+i*450))};
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}},{threshold:.5});
-  io.observe(route.closest('.sw'));
-})();
 /* ---------- Ask Formee AI chat ---------- */
 const sparkle=`<span class="ai-dot">${ic({f:'eb132d4099e36bc4.svg',g:'12.5% 18.75% 25% 18.75%',b:'-12.31%'},13)}</span>`;
 const srcs=a=>`<div class="row" style="gap:6px"><span class="mono muted" style="font-size:10px;letter-spacing:.4px">SOURCES</span>${a.map(s=>`<span class="pill-s" style="padding:3px 8px">${s}</span>`).join('')}</div>`;
 const QA=[
  ['Summarise her interview feedback',`<p style="font-size:14px;line-height:21px">Both interviewers rated Sophia strongly for classroom practice and rapport with students. One asked to confirm her first-aid certificate before an offer.</p>${srcs(['Interview feedback','Resume'])}`],
- ['Does she meet the requirements?',`<p style="font-size:14px;line-height:21px">Sophia meets 5 of 6 requirements: an Early Childhood degree and six years teaching. No first-aid certificate listed.</p>${srcs(['Resume','Screening answers'])}`],
  ['Draft an offer for approval',`<p style="font-size:14px;line-height:21px">Here’s a draft offer for Lecturer – Early Childhood, starting 20 Jan.</p>
-   <div class="row" style="justify-content:space-between;border:1px solid var(--n200);border-radius:10px;padding:10px 12px"><div class="col nw"><span class="m" style="font-size:13px;line-height:18px">Offer draft · Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Ready to send for approval</span></div><button class="btn btn-p" data-toast="Offer sent for approval (prototype)." style="padding:6px 12px;font-size:12px">Send for approval</button></div>`]
+   <div class="row" style="justify-content:space-between;border:1px solid var(--n200);border-radius:10px;padding:10px 12px"><div class="col nw"><span class="m" style="font-size:13px;line-height:18px">Offer draft · Sophia Wilson</span><span class="muted" style="font-size:12px;line-height:16px">Ready to send for approval</span></div><span class="btn btn-p" style="padding:6px 12px;font-size:12px">Send for approval</span></div>`]
 ];
 const chat=document.getElementById('chat');
-function addQA(i,anim){
-  const [q,a]=QA[i];
-  const u=document.createElement('div');u.className='row'+(anim?' msg-in':'');u.style.justifyContent='flex-end';u.innerHTML=`<div class="bubble-u nw">${q}</div>`;
-  const r=document.createElement('div');r.className='row'+(anim?' msg-in':'');r.style.cssText='gap:10px;align-items:flex-start;animation-delay:.25s';r.innerHTML=`${sparkle}<div class="col" style="flex:1;gap:10px">${a}</div>`;
-  chat.append(u,r);
-  while(chat.children.length>4) chat.firstElementChild.remove();
-  icons(chat);
-}
-addQA(0);addQA(2);
-document.getElementById('ask-list').addEventListener('click',e=>{const b=e.target.closest('.ask');if(b)addQA(+b.dataset.q,true)});
-
-/* ---------- Job ad generate ---------- */
-const ads=['Join our Early Childhood team as a Lecturer, teaching and mentoring students on our Melbourne campus.','We’re looking for a Lecturer to lead Early Childhood units, support placements and help students grow into confident educators.','Teach, mentor and shape future educators as a Lecturer in Early Childhood on our Melbourne campus.'];
-let adi=0;
-document.getElementById('gen-btn').addEventListener('click',()=>{const p=document.getElementById('gen-text');p.style.opacity=.3;setTimeout(()=>{adi=(adi+1)%ads.length;p.textContent=ads[adi];p.style.transition='opacity .3s';p.style.opacity=1},350)});
-
-/* ---------- Approver buttons ---------- */
-document.getElementById('decide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  const box=document.getElementById('decide');box.innerHTML=`<span class="tag ${b.dataset.d=='Approved'?'t-gr':'t-rd'}" style="font-size:12px;padding:8px 14px;flex:1;text-align:center">${b.dataset.d} · Liam Chen</span>`;
-  document.getElementById('pend').textContent='2 pending';});
+chat.innerHTML=QA.map(([q,a])=>`<div class="row" style="justify-content:flex-end"><div class="bubble-u nw">${q}</div></div><div class="row" style="gap:10px;align-items:flex-start">${sparkle}<div class="col" style="flex:1;gap:10px">${a}</div></div>`).join('');
 
 /* ---------- Org list ---------- */
 document.getElementById('orglist').addEventListener('click',e=>{const b=e.target.closest('.orgrow');if(!b)return;document.querySelectorAll('.orgrow').forEach(x=>x.classList.toggle('on',x==b))});
@@ -1130,11 +1093,6 @@ document.getElementById('orglist').addEventListener('click',e=>{const b=e.target
 /* ---------- FAQ accordion ---------- */
 document.getElementById('faqlist').addEventListener('click',e=>{const b=e.target.closest('.q>button');if(!b)return;const q=b.parentElement,open=q.classList.contains('open');
   document.querySelectorAll('.q').forEach(x=>x.classList.remove('open'));if(!open)q.classList.add('open')});
-
-/* ---------- Staff list tabs ---------- */
-document.getElementById('stafftabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#stafftabs button').forEach(x=>{x.classList.toggle('m',x==b);x.classList.toggle('muted',x!=b)});
-  document.querySelectorAll('#staffrows .srow').forEach(r=>r.style.display=(b.dataset.f=='all'||r.dataset.s==b.dataset.f)?'':'none')});
 
 icons(document);
 
