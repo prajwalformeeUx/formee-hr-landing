@@ -353,7 +353,7 @@ section.pad{padding:112px 0}
       <p class="lede rv" style="--d:560">Hire faster, approve leave in a click and keep TEQSA staff ratios in check with Formee AI doing the busywork and your team making the calls.</p>
       <div class="ctas rv" style="--d:680">
         <a href="#get-started" class="btn btn-p">Get started <span data-ic="172583c2037c6497.svg" data-s="16" data-g="25% 20.84% 25% 20.83%" data-b="-12.5% -10.71%"></span></a>
-        <a href="#faq-contact" class="btn btn-o">Book a demo</a>
+        <a href="book-a-demo.html" class="btn btn-o">Book a demo</a>
       </div>
     </div>
 
@@ -889,7 +889,7 @@ section.pad{padding:112px 0}
       <div style="height:12px"></div>
       <div id="faq-contact" class="col" style="gap:16px;padding:24px;border-radius:20px;background:var(--n50);border:1px solid var(--n200)">
         <div class="col" style="gap:6px"><p class="m" style="font-size:17px;line-height:24px">Still have a question?</p><p class="sub15" style="letter-spacing:0">Book a demo and we’ll walk you through setup for your organisation.</p></div>
-        <a href="#" data-toast="Demo booking isn’t part of this prototype." class="btn btn-p" style="height:44px;padding:0 18px;font-size:15px;line-height:22px;align-self:flex-start">Book a demo</a>
+        <a href="book-a-demo.html" class="btn btn-p" style="height:44px;padding:0 18px;font-size:15px;line-height:22px;align-self:flex-start">Book a demo</a>
       </div>
     </div>
     <div class="col" style="flex:1" id="faqlist">
@@ -925,7 +925,7 @@ section.pad{padding:112px 0}
   <p class="rel nw muted" style="font-size:18px;line-height:28px;text-align:center">Create your organisation, add your companies and campuses,<br>then invite your HR team and staff.</p>
   <div class="rel ctas">
     <a href="#get-started" class="btn btn-p" style="width:149px">Get started</a>
-    <a href="#faq-contact" class="btn btn-o">Book a demo</a>
+    <a href="book-a-demo.html" class="btn btn-o">Book a demo</a>
   </div>
   <div class="rel" style="width:1080px;height:300px;flex-shrink:0">
     <div class="abs row" style="left:14px;top:28.55px;width:346.261px;height:299.981px;justify-content:center">
@@ -975,8 +975,8 @@ section.pad{padding:112px 0}
       </div>
       <div class="row" style="gap:64px;align-items:flex-start">
         <div class="fcol"><p class="h">PRODUCT</p><a href="#modules">Recruitment</a><a href="#modules">Staff records</a><a href="#modules">Approvals</a><a href="#modules">Time &amp; attendance</a><a href="#ai">Formee AI</a></div>
-        <div class="fcol"><p class="h">ORGANISATIONS</p><a href="#organisations">How it works</a><a href="#organisations">Groups &amp; campuses</a><a href="#get-started">Get started</a><a href="#faq-contact">Book a demo</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
-        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#faq-contact">Contact</a></div>
+        <div class="fcol"><p class="h">ORGANISATIONS</p><a href="#organisations">How it works</a><a href="#organisations">Groups &amp; campuses</a><a href="#get-started">Get started</a><a href="book-a-demo.html">Book a demo</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
+        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="book-a-demo.html#contact">Contact</a></div>
       </div>
     </div>
     <div class="col" style="gap:40px">
@@ -1156,6 +1156,7 @@ icons(document);
   addEventListener('scroll',()=>{if(isOpen()&&scrollY>60)set(false)},{passive:true});
   menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
     if(a.dataset.m!=null)showModule(+a.dataset.m);set(false)});
+  const m=new URLSearchParams(location.search).get('module');if(/^[0-8]$/.test(m||''))showModule(+m);
 })();
 
 /* ---------- Hero: screen + cards as one 3D layer (scroll flatten, hover tilt) ---------- */

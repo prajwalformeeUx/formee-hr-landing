@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formee HR — Book a demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&family=Raleway:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n0:#fff;--n50:#f8faff;--n100:#eef2fa;--n200:#e3e8f2;--n300:#d6ddeb;--n450:#b2bbcd;--n500:#8a93a8;--n600:#687188;--n900:#0f1729;
+  --brand:#4f6de6;--brand-l:#dce7fb;
+  --sh-card:0 1px 3px 0 #0f17290d,0 18px 44px -12px #0f172924;
+  --sh-soft:0 14px 34px -6px #0000001a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Geist',system-ui,sans-serif;color:var(--n900);background:#fff;min-width:1200px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit;border:0;background:none;outline:none}
+img{display:block}
+.m{font-weight:500}.mono{font-family:'Geist Mono',monospace;font-weight:500}
+.nw{white-space:nowrap}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.abs{position:absolute}
+.rel{position:relative}
+.ic{position:relative;display:inline-block;flex-shrink:0;overflow:hidden}
+.ic i,.ic b{position:absolute;display:block}
+.ic img{width:100%;height:100%}
+.muted{color:var(--n600)}
+
+/* shared bits */
+.wrap{width:1080px;margin:0 auto}
+section.pad{padding:112px 0}
+.label{display:inline-flex;align-items:center;gap:6px;background:var(--n100);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;align-self:flex-start}
+.h2{font-size:44px;line-height:52px;letter-spacing:-1.1px;font-weight:400}
+.h2 .g{color:var(--n500)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:500;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s,filter .15s}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:hover{filter:brightness(1.08);box-shadow:0 10px 24px -8px #4f6de680}
+.btn-o{background:#fff;border:1px solid var(--n200)}
+.btn-o:hover{background:var(--n50)}
+.btn:active{transform:translateY(1px)}
+.chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;white-space:nowrap}
+.ai-b{background:var(--brand-l);color:var(--brand);padding:2px 6px;font-size:10px;font-weight:500}
+.card-w{background:#fff;border:1px solid var(--n200)}
+.pill-s{background:var(--n50);border:1px solid var(--n200);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--n600)}
+.phone{position:absolute;background:#fff;border:6px solid #1a1a1a;border-radius:42px;padding:14px 16px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.phone .sb{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+.phone .sb .t{font-size:13px;font-weight:600}
+.phone .sb .isl{width:74px;height:22px;border-radius:999px;background:var(--n900)}
+.phone .sb .d{font-size:8px}
+.bento{border-radius:28px;overflow:hidden;position:relative;flex-shrink:0}
+.ttl{font-size:22px;line-height:28px;letter-spacing:-.33px;font-weight:500}
+.sub17{font-size:17px;line-height:26px;letter-spacing:-.085px;color:var(--n600)}
+.sub15{font-size:15px;line-height:23px;letter-spacing:-.045px;color:var(--n600)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--n900);color:#fff;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 32px -8px #0f172966}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- HEADER (nav only) ---------- */
+.hero{position:relative;height:78px;background:#eef2ff;z-index:10}
+
+/* ---------- BOOK A DEMO ---------- */
+textarea,select{font:inherit;color:inherit;border:0;background:none;outline:none}
+.demo{background:linear-gradient(to bottom,#eef2ff 0%,#f7f9ff 45%,#fff 100%);padding:72px 0 112px}
+.demo h1{font-size:52px;line-height:60px;letter-spacing:-1.56px;font-weight:400}
+.demo h1 span{color:var(--n500)}
+.intro{display:flex;flex-direction:column;gap:24px;width:452px;flex-shrink:0}
+.expect{display:flex;flex-direction:column;gap:12px;padding-top:8px;list-style:none}
+.expect li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:22px}
+.expect .d{width:22px;height:22px;border-radius:999px;background:var(--brand-l);display:flex;align-items:center;justify-content:center}
+.contact{display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:1px solid var(--n200);scroll-margin-top:40px}
+.contact .k{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:var(--n600)}
+.contact .p{display:flex;align-items:center;justify-content:space-between;font-size:15px;line-height:22px;color:var(--n600)}
+.contact .p a{font-weight:500;color:var(--n900);transition:color .15s}
+.contact .p a:hover{color:var(--brand)}
+.contact .p i{font-style:normal;font-size:14px;color:var(--n500)}
+.dform{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding:36px;background:#fff;border:1px solid var(--n200);border-radius:24px;box-shadow:0 1px 3px 0 #0f17290a,0 24px 56px -16px #0f172914}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0;border:0}
+.f .l{display:flex;gap:6px;font-size:14px;line-height:20px;font-weight:500}
+.f .l span{font-weight:400;color:var(--n500)}
+.f input,.f select,.f textarea{width:100%;height:48px;padding:0 16px;border:1px solid var(--n200);border-radius:12px;background:#fff;font-size:15px;line-height:22px;transition:border-color .15s,box-shadow .15s}
+.f textarea{display:block;height:120px;padding:13px 15px;resize:vertical}
+.f select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.f select:invalid{color:var(--n500)}
+.f option{color:var(--n900)}
+.f ::placeholder{color:var(--n500);opacity:1}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #4f6de61f}
+.sel{position:relative}
+.sel .cv{position:absolute;right:16px;top:16px;pointer-events:none;display:flex}
+.err{display:none;font-size:13px;line-height:18px;color:#c62828}
+.bad .err{display:block}
+.bad input:not([type=checkbox]),.bad select{border-color:#c62828}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.mod{position:relative;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--n200);border-radius:999px;background:#fff;font-size:14px;line-height:20px;font-weight:500;color:var(--n600);cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.mod input,.agree input{position:absolute;opacity:0;width:1px;height:1px}
+.mod .tick{display:none}
+.mod:hover{border-color:var(--n450)}
+.mod:has(:checked){background:#f2f5ff;border-color:var(--brand);color:var(--brand)}
+.mod:has(:checked) .tick{display:flex}
+.mod:has(:focus-visible){box-shadow:0 0 0 3px #4f6de61f}
+.agree{position:relative;display:flex;gap:10px;font-size:14px;line-height:21px;color:var(--n600);cursor:pointer}
+.agree .box{width:18px;height:18px;flex-shrink:0;border:1px solid var(--n200);border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.agree .box>span{visibility:hidden}
+.agree :checked+.box{background:var(--brand);border-color:var(--brand)}
+.agree :checked+.box>span{visibility:visible}
+.agree :focus-visible+.box{box-shadow:0 0 0 3px #4f6de61f}
+.bad .agree .box{border-color:#c62828}
+.agree a{color:var(--n900);text-decoration:underline}
+
+.nav{position:absolute;left:0;top:0;width:100%;padding:20px max(40px,calc(50% - 640px));display:flex;align-items:center;justify-content:space-between;z-index:5}
+.nav .links{display:flex;gap:32px;font-size:14px;font-weight:500}
+.nav .links a{display:flex;align-items:center;gap:4px;transition:color .15s}
+.nav .links a:hover{color:var(--brand)}
+/* Product mega menu */
+.nav{transition:background .2s}
+.nav.open{background:#fff}
+.nav .links a.on{color:var(--brand)}
+.chev{position:relative;width:14px;height:14px;display:inline-block}
+.chev>span{position:absolute;left:0;top:0;transition:opacity .15s}
+.chev .up{opacity:0}
+#prodTrigger.on .chev .up{opacity:1}
+#prodTrigger.on .chev .dn{opacity:0}
+.pm-scrim{position:absolute;left:0;top:78px;width:100%;height:100vh;background:#0f17290f;z-index:5;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.pmenu{position:absolute;left:max(40px,calc(50% - 540px));top:82px;z-index:6;background:#fff;border:1px solid var(--n200);border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 3px #0f17290d,0 24px 56px -12px #0f17291f;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1),visibility .2s}
+.pm-open .pm-scrim,.pm-open .pmenu{opacity:1;visibility:visible}
+.pm-open .pmenu{transform:none}
+.pm-body{display:flex;gap:24px;align-items:flex-start;padding:28px}
+.pm-grid{display:flex;gap:20px;align-items:flex-start}
+.pm-col{display:flex;flex-direction:column;gap:4px;width:244px}
+.pm-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;transition:background .15s}
+.pm-item:hover,.pm-item:focus-visible{background:var(--n50);outline:none}
+.pm-ic{display:flex;padding-top:1px;flex-shrink:0}
+.pm-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.pm-tx b{font-weight:500;font-size:15px;line-height:22px;white-space:nowrap}
+.pm-tx span{font-size:14px;line-height:20px;color:var(--n600)}
+.pm-ai{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:268px;padding:20px;border-radius:16px;flex-shrink:0;
+  background:linear-gradient(124.54deg,#f3f5ff 0%,#dce3ff 71.429%);transition:box-shadow .2s}
+.pm-ai:hover{box-shadow:inset 0 0 0 1px #4f6de633}
+.pm-chip{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;line-height:16px;font-weight:500;color:var(--brand)}
+.pm-ai>b{font-weight:500;font-size:17px;line-height:24px;letter-spacing:-.17px;white-space:nowrap}
+.pm-desc{width:228px;font-size:14px;line-height:21px;color:var(--n600)}
+.pm-ask{display:flex;flex-direction:column;gap:6px;width:100%;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 8px 20px -6px #0f172914}
+.pm-dot{width:18px;height:18px;border-radius:999px;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.brand{display:flex;align-items:center;gap:9px}
+.brand span{font-family:'General Sans',sans-serif;font-weight:600;font-size:16px}
+
+/* ---------- FOOTER ---------- */
+.footer{position:relative;background:#090a0e;overflow:hidden;color:#fff}
+.fcol{display:flex;flex-direction:column;gap:14px}
+.fcol .h{font-family:'Geist Mono',monospace;font-weight:500;font-size:11px;letter-spacing:.88px;color:var(--n450);margin-bottom:16px}
+.fcol a{font-size:15px;line-height:20px;color:#ffffffd9;transition:color .15s}
+.fcol a:hover{color:#fff}
+.soc{width:34px;height:34px;border-radius:999px;border:1px solid #ffffff29;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.soc:hover{background:#ffffff14}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+    <nav class="nav">
+      <div class="row" style="gap:44px">
+        <a href="index.html" class="brand"><img src="assets/7f427e3484b7298b.svg" alt="" style="width:32.941px;height:32px"><span>Formee HR</span></a>
+        <div class="links">
+          <a href="index.html#product" id="prodTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="prodMenu">Product <span class="chev"><span class="dn" data-ic="4fb272fce0fb0542.svg" data-s="14" data-g="37.5% 25% 37.5% 25%" data-b="-28.57% -14.29%"></span><span class="up" data-ic="8752eacdd69e9093.svg" data-s="14" data-g="37.5% 25% 37.5% 25%" data-b="-28.57% -14.29%"></span></span></a>
+          <a href="index.html#ai">Formee AI</a>
+          <a href="index.html#organisations">Organisations</a>
+          <a href="index.html#security">Security</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="row" style="gap:24px">
+        <a href="#" data-toast="Sign in isn’t part of this prototype." class="m" style="font-size:15px">Sign in</a>
+        <a href="index.html#get-started" class="btn btn-p" style="height:38px;padding:0 18px;font-size:15px;letter-spacing:-.15px">Get started</a>
+      </div>
+    </nav>
+
+    <!-- Product mega menu (Figma 5233:10855) -->
+    <div class="pm-scrim" id="prodScrim"></div>
+    <div class="pmenu" id="prodMenu" role="menu" aria-label="Product">
+      <div class="pm-body">
+        <div class="pm-grid">
+          <div class="pm-col">
+            <a href="index.html?module=0#modules" class="pm-item" data-m="0" role="menuitem"><span class="pm-ic"><span data-ic="5cf75a2e277db6b2.svg" data-s="20" data-g="12.5% 12.5% 16.67% 12.5%" data-b="-5.29% -5%"></span></span><span class="pm-tx"><b>Recruitment</b><span>Job posts, careers sites and offers</span></span></a>
+            <a href="index.html?module=1#modules" class="pm-item" data-m="1" role="menuitem"><span class="pm-ic"><span data-ic="c89a2ba54736a1a3.svg" data-s="20" data-g="16.67% 8.33% 12.5% 8.33%" data-b="-5.29% -4.5%"></span></span><span class="pm-tx"><b>Staff records</b><span>Profiles from incoming to past</span></span></a>
+            <a href="index.html?module=2#modules" class="pm-item" data-m="2" role="menuitem"><span class="pm-ic"><span data-ic="fb6492bb0bd4d953.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Organisation</b><span>Companies, teams and org chart</span></span></a>
+          </div>
+          <div class="pm-col">
+            <a href="index.html?module=3#modules" class="pm-item" data-m="3" role="menuitem"><span class="pm-ic"><span data-ic="fb62268747427504.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Approvals</b><span>Leave, overtime, trips and payments</span></span></a>
+            <a href="index.html?module=4#modules" class="pm-item" data-m="4" role="menuitem"><span class="pm-ic"><span data-ic="d9de1104c9454d85.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Time and attendance</b><span>Shifts, clock-ins and corrections</span></span></a>
+            <a href="index.html?module=8#modules" class="pm-item" data-m="8" role="menuitem"><span class="pm-ic"><span data-ic="04b4b2f42a764b74.svg" data-s="20" data-g="20.83% 20.83% 16.67% 20.83%" data-b="-6% -6.43%"></span></span><span class="pm-tx"><b>Staff ratio</b><span>TEQSA ratios by campus</span></span></a>
+          </div>
+          <div class="pm-col">
+            <a href="index.html?module=5#modules" class="pm-item" data-m="5" role="menuitem"><span class="pm-ic"><span data-ic="fca9256b3b053b48.svg" data-s="20" data-g="12.5%" data-b="-5%"></span></span><span class="pm-tx"><b>Events</b><span>Staff events with sessions</span></span></a>
+            <a href="index.html?module=6#modules" class="pm-item" data-m="6" role="menuitem"><span class="pm-ic"><span data-ic="b719f26d57982aba.svg" data-s="20" data-g="20.83% 12.5%" data-b="-6.43% -5%"></span></span><span class="pm-tx"><b>Emails</b><span>Templates, sent now or scheduled</span></span></a>
+            <a href="index.html?module=7#modules" class="pm-item" data-m="7" role="menuitem"><span class="pm-ic"><span data-ic="7830bf2f015b491a.svg" data-s="20" data-g="12.5% 20.83% 12.5% 29.17%" data-b="-5% -7.5%"></span></span><span class="pm-tx"><b>Documents</b><span>Numbered HR documents as PDF</span></span></a>
+          </div>
+        </div>
+        <a href="index.html#ai" class="pm-ai" role="menuitem">
+          <span class="pm-chip"><span data-ic="bab2cf7a33d3b03a.svg" data-s="12" data-g="12.5% 18.75% 25% 18.75%" data-b="-13.33%"></span>Formee AI</span>
+          <b>AI built into every module</b>
+          <span class="pm-desc">Drafts job ads, explains every match, summarises requests and answers questions about your people.</span>
+          <span class="pm-ask">
+            <span class="row" style="gap:6px"><span class="pm-dot"><span data-ic="2e1dbc214b091de8.svg" data-s="10" data-g="12.5% 18.75% 25% 18.75%" data-b="-16%"></span></span><span class="m" style="font-size:12px;line-height:16px;color:var(--brand)">Ask Formee AI</span></span>
+            <span style="font-size:14px;line-height:20px;color:var(--n900)">Sophia meets 5 of 6 requirements.</span>
+          </span>
+        </a>
+      </div>
+    </div>
+</header>
+
+<!-- ================= BOOK A DEMO (Figma 5348:10859) ================= -->
+<main class="demo">
+  <div class="wrap row" style="gap:72px;align-items:flex-start">
+    <div class="intro">
+      <h1>See Formee HR <span>with your own setup in mind.</span></h1>
+      <p class="muted" style="font-size:17px;line-height:26px">Tell us which modules you’d like to see. The Formee team will walk you through them for your companies and campuses.</p>
+      <ul class="expect">
+        <li><span class="d"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span></span>A walkthrough of the modules you choose</li>
+        <li><span class="d"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span></span>How Formee AI works with your roles and data</li>
+        <li><span class="d"><span data-ic="c97abb52310f8780.svg" data-s="12" data-g="25% 16.67% 29.17% 16.67%" data-b="-23.64% -16.25%"></span></span>Setting up a group of companies or campuses</li>
+      </ul>
+      <div class="contact" id="contact">
+        <div class="col" style="gap:4px;align-items:flex-start">
+          <p class="k"><span data-ic="7242a7d2dc223870.svg" data-s="14" data-g="20.83% 12.5%" data-b="-11.02% -8.57%"></span>Email</p>
+          <a href="mailto:contact@formeeeducation.com" class="m" style="font-size:15px;line-height:22px;color:var(--brand)">contact@formeeeducation.com</a>
+        </div>
+        <div class="col" style="gap:10px">
+          <p class="k"><span data-ic="f6d2ec582b1bcc15.svg" data-s="14" data-g="8.33% 8.34% 8.71% 8.71%" data-b="-7.75%"></span>Phone</p>
+          <p class="p">Australia (Melbourne)<a href="tel:+61430156150">+61 430 156 150</a></p>
+          <p class="p">USA<a href="tel:+18476507505">+1 (847) 650-7505</a></p>
+          <p class="p">UK<i>Number coming soon</i></p>
+          <p class="p">Japan<a href="tel:+17865911494">+1 786-591-1494</a></p>
+          <p class="p">China<a href="tel:+8618618626141">+86 186 1862 6141</a></p>
+          <p class="p">India<a href="tel:+918147999137">+91 81479 99137</a></p>
+          <p class="p">Malaysia<i>Number coming soon</i></p>
+        </div>
+      </div>
+    </div>
+    <form class="dform" id="demoForm" novalidate>
+      <div class="col" style="gap:4px"><h2 class="m" style="font-size:22px;line-height:28px;letter-spacing:-.22px">Request a demo</h2><p class="muted" style="font-size:14px;line-height:21px">Fields marked optional can be left blank.</p></div>
+      <div class="two">
+        <div class="f"><label class="l" for="dName">Name</label><input id="dName" name="name" placeholder="Your full name" autocomplete="name" required aria-describedby="eName"><p class="err" id="eName">Enter your name.</p></div>
+        <div class="f"><label class="l" for="dEmail">Work email</label><input id="dEmail" name="email" type="email" placeholder="you@organisation.com" autocomplete="email" required aria-describedby="eEmail"><p class="err" id="eEmail">Enter a valid email address.</p></div>
+      </div>
+      <div class="two">
+        <div class="f"><label class="l" for="dOrg">Organisation</label><input id="dOrg" name="organisation" placeholder="Organisation or company" autocomplete="organization" required aria-describedby="eOrg"><p class="err" id="eOrg">Enter your organisation.</p></div>
+        <div class="f"><label class="l" for="dStaff">Number of staff</label><div class="sel"><select id="dStaff" name="staff" required aria-describedby="eStaff"><option value="" disabled selected hidden>Choose a range</option><option>1–50</option><option>51–250</option><option>251–1,000</option><option>1,000+</option></select><span class="cv"><span data-ic="863ed4817f4d10fe.svg" data-s="16" data-g="37.5% 25%" data-b="-25% -12.5%"></span></span></div><p class="err" id="eStaff">Choose a range.</p></div>
+      </div>
+      <fieldset class="f" style="gap:10px"><legend class="l" style="float:left">Modules you’d like to see <span>optional</span></legend>
+        <div class="chips">
+          <label class="mod"><input type="checkbox" name="modules" value="Recruitment" checked><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Recruitment</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Staff records"><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Staff records</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Approvals" checked><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Approvals</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Time and attendance"><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Time and attendance</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Organisation"><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Organisation</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Events and emails"><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Events and emails</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Documents"><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Documents</label>
+          <label class="mod"><input type="checkbox" name="modules" value="Formee AI" checked><span class="tick"><span data-ic="f4e26ed035324537.svg" data-s="13" data-g="25% 16.66% 29.17% 16.67%" data-b="-21.82% -15%"></span></span>Formee AI</label>
+        </div>
+      </fieldset>
+      <div class="f"><label class="l" for="dMsg">Message <span>optional</span></label><textarea id="dMsg" name="message" placeholder="Anything we should know? For example, how many companies or campuses you run."></textarea></div>
+      <div class="col" style="gap:8px">
+        <label class="agree"><input type="checkbox" id="dAgree" required aria-describedby="eAgree"><span class="box"><span data-ic="dd8b8df9bb1a9ded.svg" data-s="11" data-g="25% 16.67% 29.17% 16.66%" data-b="-29.75% -20.45%"></span></span><span>I agree that Formee may use these details to respond to me, as described in the <a href="#" data-toast="The privacy notice isn’t part of this prototype.">privacy notice</a>.</span></label>
+        <p class="err" id="eAgree">Tick the box so we can reply to you.</p>
+      </div>
+      <button class="btn btn-p" style="height:48px;font-size:15px;line-height:22px;box-shadow:0 8px 20px -8px #4f6de64d">Book a demo</button>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <img class="abs" src="assets/8492b31f5c1a9b4d.svg" alt="" style="left:calc(50% - 920px);top:-260px;width:900px;height:420px">
+  <div class="wrap rel">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;padding:88px 0 56px">
+      <div class="col" style="gap:22px;width:380px">
+        <a href="index.html" class="row" style="gap:9px"><span class="rel" style="width:32.941px;height:32px"><span class="abs" style="inset:-0.7% -0.67% -0.7% -0.68%"><img src="assets/8babb09745b9e3ac.svg" alt="" style="width:100%;height:100%"></span></span><span class="m" style="font-size:16px">Formee HR</span></a>
+        <p style="width:340px;font-size:15px;line-height:23px;color:var(--n450)">The HR portal your people team runs on — with a secure space of its own for every organisation.</p>
+      </div>
+      <div class="row" style="gap:64px;align-items:flex-start">
+        <div class="fcol"><p class="h">PRODUCT</p><a href="index.html#modules">Recruitment</a><a href="index.html#modules">Staff records</a><a href="index.html#modules">Approvals</a><a href="index.html#modules">Time &amp; attendance</a><a href="index.html#ai">Formee AI</a></div>
+        <div class="fcol"><p class="h">ORGANISATIONS</p><a href="index.html#organisations">How it works</a><a href="index.html#organisations">Groups &amp; campuses</a><a href="index.html#get-started">Get started</a><a href="book-a-demo.html">Book a demo</a><a href="#" data-toast="Sign in isn’t part of this prototype.">Sign in</a></div>
+        <div class="fcol"><p class="h">COMPANY</p><a href="#">About</a><a href="index.html#security">Security</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="col" style="gap:40px">
+      <div class="row" style="justify-content:space-between;padding:24px 0;border-top:1px solid #ffffff1a">
+        <p style="font-size:13px;color:var(--n450)">© 2026 Formee HR. All rights reserved.</p>
+        <div class="row" style="gap:32px">
+          <div class="row" style="gap:24px;font-size:13px;color:var(--n450)"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+          <div class="row" style="gap:8px">
+            <a href="#" class="soc" aria-label="LinkedIn"><span data-ic="7aee4e3b01cf5597.svg" data-s="15" data-g="8.33%" data-b="-7.2%"></span></a>
+            <a href="#" class="soc" aria-label="X"><span data-ic="468d62dd1e4b20b5.svg" data-s="15" data-g="16.67%" data-b="-9%"></span></a>
+            <a href="#" class="soc" aria-label="Instagram"><span data-ic="55fa3308388042a2.svg" data-s="15" data-g="8.33%" data-b="-7.2%"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+function icons(root){
+  root.querySelectorAll('[data-ic]').forEach(e=>{
+    if(e.dataset.done) return; e.dataset.done=1;
+    e.classList.add('ic'); e.style.width=e.style.height=e.dataset.s+'px';
+    e.innerHTML=`<i style="inset:${e.dataset.g||0}"><b style="inset:${e.dataset.b||0}"><img alt="" src="assets/${e.dataset.ic}"></b></i>`;
+  });
+}
+const toastEl=document.getElementById('toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2400)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}});
+
+/* ---------- Product mega menu ---------- */
+(()=>{
+  const hero=document.querySelector('.hero'),nav=hero.querySelector('.nav'),trig=document.getElementById('prodTrigger'),
+        menu=document.getElementById('prodMenu'),scrim=document.getElementById('prodScrim');
+  let t=0;
+  const set=open=>{clearTimeout(t);hero.classList.toggle('pm-open',open);nav.classList.toggle('open',open);
+    trig.classList.toggle('on',open);trig.setAttribute('aria-expanded',open)};
+  const isOpen=()=>hero.classList.contains('pm-open');
+  const later=open=>{clearTimeout(t);t=setTimeout(()=>set(open),open?80:180)};   // small hover intent
+  trig.addEventListener('pointerenter',()=>later(true));
+  trig.addEventListener('click',e=>{e.preventDefault();set(!isOpen())});
+  [trig,menu].forEach(el=>el.addEventListener('pointerleave',e=>{if(!menu.contains(e.relatedTarget)&&e.relatedTarget!==trig&&!trig.contains(e.relatedTarget))later(false)}));
+  menu.addEventListener('pointerenter',()=>clearTimeout(t));
+  scrim.addEventListener('click',()=>set(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);trig.focus()}});
+  addEventListener('scroll',()=>{if(isOpen()&&scrollY>60)set(false)},{passive:true});
+  menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;set(false)});
+})();
+
+/* ---------- Demo form (prototype: nothing is sent) ---------- */
+(()=>{
+  const form=document.getElementById('demoForm'),req=[...form.querySelectorAll('[required]')];
+  const ok=el=>el.type=='checkbox'?el.checked:el.value.trim()!==''&&el.checkValidity();
+  const mark=el=>{const good=ok(el);(el.closest('.f')||el.closest('.col')).classList.toggle('bad',!good);el.setAttribute('aria-invalid',!good);return good};
+  req.forEach(el=>el.addEventListener(el.type=='checkbox'||el.tagName=='SELECT'?'change':'input',()=>{if(el.getAttribute('aria-invalid')=='true')mark(el)}));
+  form.addEventListener('submit',e=>{e.preventDefault();const bad=req.filter(el=>!mark(el));
+    if(bad.length){bad[0].focus();return}
+    toast('Prototype only: your demo request was not sent.')});
+})();
+
+icons(document);
+</script>
+</body>
+</html>
